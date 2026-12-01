@@ -17,5 +17,8 @@ The form posts to `/api/demo` (`api/demo.js`), which validates the request and f
 Payload sent to the webhook:
 `name, business, phone, email, trade, interest, notes, consent, consent_text, source, submitted_at, page`
 
+## Client onboarding form
+`/onboard` (`onboard.html`) is a 6-step form for new clients: business details for number verification, contacts, services and area, hours, technicians with Google Calendar emails, phone setup and branding. Drafts save in the visitor's browser. On submit it posts to `/api/onboard` (`api/onboard.js`), which validates it, adds a reference like `OB-261201-AB12`, and forwards the JSON to `ONBOARDING_WEBHOOK_URL` (falls back to `LEAD_WEBHOOK_URL`). The logo is included as a base64 data URL.
+
 ## Edit content
 Everything is in `index.html`: copy, FAQ, the example call transcript (`script` array) and colors (CSS variables at the top of the `<style>` block).

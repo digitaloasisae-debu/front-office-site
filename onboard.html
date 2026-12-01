@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client Onboarding · Digital Oasis</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a job-sheet style wizard. Step rail on the left, one sheet per step, sticky footer with Back / Next. */
+:root{
+  --paper:#F6F5F1; --white:#FFFFFF; --concrete:#ECEAE4; --rule:#DDDAD2;
+  --char:#1E2124; --char-2:#2B2F33; --steel:#5C646C; --steel-2:#8A9096;
+  --hivis:#FFCC00; --hivis-deep:#E5B500; --ok:#2F7D4F; --warn:#C2410C;
+  --f-display:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body:'Barlow', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --f-mono:'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--char);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--char)}
+.top{background:var(--char);color:var(--white)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--f-display);text-transform:uppercase;text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--hivis);display:grid;place-items:center}
+.brand-mark svg{width:17px;height:17px}
+.top small{font:600 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#B9C0C7}
+.head{padding-block:44px 28px;border-bottom:1px solid var(--rule);background:var(--concrete)}
+.head h1{font-size:clamp(38px,5vw,60px);line-height:.95}
+.head p{color:var(--char-2);margin-top:12px;max-width:60ch;font-size:17px}
+.head .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font:600 14px var(--f-body);color:var(--steel)}
+.head .meta span::before{content:"■ ";color:var(--hivis-deep)}
+
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-block:36px 120px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 20px);align-self:start;list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:r}
+.rail button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:6px;font:600 15px var(--f-body);color:var(--steel);width:100%;box-sizing:border-box}
+.rail button span:first-child{width:26px;height:26px;border-radius:4px;display:grid;place-items:center;font:700 13px var(--f-mono);background:var(--concrete);color:var(--steel)}
+.rail button.on{background:var(--white);color:var(--char);box-shadow:inset 0 0 0 1px var(--rule)}
+.rail button.on span:first-child{background:var(--hivis);color:var(--char)}
+.rail button.done span:first-child{background:var(--char);color:var(--hivis)}
+.rail button:focus-visible{outline:2px solid var(--char);outline-offset:2px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:20px}
+  .rail{position:static;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .rail li{flex:none}
+  .rail button{grid-template-columns:26px auto;padding:8px 10px;font-size:14px}
+}
+
+.sheet{background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.sheet-head{padding:22px 26px;border-bottom:1px dashed var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sheet-head h2{font-size:32px;line-height:1}
+.sheet-head .n{font:500 13px var(--f-mono);color:var(--steel)}
+.sheet-head p{width:100%;color:var(--steel);font-size:15.5px}
+.sheet-body{padding:24px 26px 28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 16px}
+.f{display:grid;gap:6px;min-width:0;grid-column:span 3}
+.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}.f.s6{grid-column:1/-1}
+@media (max-width:640px){.sheet-body{grid-template-columns:1fr;padding:18px}.f,.f.s2,.f.s4{grid-column:1/-1}.sheet-head{padding:18px}}
+label,.lbl{font:600 14px var(--f-body);color:var(--char-2)}
+.req::after{content:" *";color:var(--warn)}
+.hint{font-size:13px;color:var(--steel)}
+input,select,textarea{width:100%;background:var(--paper);color:var(--char);border:1px solid var(--rule);border-radius:6px;padding:11px 13px;font:400 16px var(--f-body)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--char);outline-offset:1px;background:var(--white)}
+textarea{resize:vertical;min-height:84px}
+.bad{border-color:var(--warn);background:#FFF5F0}
+.sub{grid-column:1/-1;font:800 20px var(--f-display);text-transform:uppercase;padding-top:8px;border-top:1px solid var(--rule);margin-top:6px}
+.sub:first-child{border-top:0;padding-top:0;margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;padding:9px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--paper);font-weight:600;font-size:15px;cursor:pointer}
+.chip input:checked + span{background:var(--char);color:var(--white);border-color:var(--char)}
+.chip input:focus-visible + span{outline:2px solid var(--char);outline-offset:2px}
+.card-opt{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer}
+.card-opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--char)}
+.card-opt b{display:block;font-size:16px}
+.card-opt small{color:var(--steel);font-size:14px}
+.card-opt:has(input:checked){border-color:var(--char);background:var(--white);box-shadow:inset 0 0 0 1px var(--char)}
+.hours{grid-column:1/-1;display:grid;gap:8px}
+.hours-row{display:grid;grid-template-columns:110px 110px 1fr 1fr;gap:10px;align-items:center}
+.hours-row label{font-weight:600}
+.hours-row .closed{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--steel)}
+.hours-row .closed input{width:16px;height:16px;accent-color:var(--char)}
+@media (max-width:640px){.hours-row{grid-template-columns:1fr 1fr}.hours-row > label{grid-column:1/-1}}
+.techs{grid-column:1/-1;display:grid;gap:12px}
+.tech{border:1px solid var(--rule);border-radius:8px;padding:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;background:var(--paper)}
+.tech-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.tech-head b{font:800 18px var(--f-display);text-transform:uppercase}
+.tech input,.tech select{background:var(--white)}
+.tech .chip span{background:var(--white);padding:7px 11px;font-size:14px}
+@media (max-width:640px){.tech{grid-template-columns:1fr}.tech .f{grid-column:1/-1}}
+.link-btn{all:unset;cursor:pointer;font:600 14px var(--f-body);color:var(--steel);text-decoration:underline}
+.link-btn:hover{color:var(--warn)}
+.add{justify-self:start;background:var(--white);border:1px dashed var(--steel-2);border-radius:6px;padding:11px 16px;font:700 15px var(--f-body);cursor:pointer}
+.add:hover{border-color:var(--char)}
+.logo-prev{display:flex;align-items:center;gap:12px}
+.logo-prev img{max-height:48px;max-width:160px;border:1px solid var(--rule);border-radius:4px;background:var(--white);padding:4px}
+.summary{grid-column:1/-1;display:grid;gap:12px}
+.sum-block{border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.sum-block h3{font-size:17px;padding:10px 14px;background:var(--concrete);display:flex;justify-content:space-between}
+.sum-block dl{margin:0;padding:10px 14px;display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:6px 14px;font-size:15px}
+.sum-block dt{color:var(--steel)}
+.sum-block dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+@media (max-width:640px){.sum-block dl{grid-template-columns:1fr}.sum-block dd{margin-bottom:6px}}
+.agree{grid-column:1/-1;display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;color:var(--char-2)}
+.agree input{width:18px;height:18px;margin-top:3px;accent-color:var(--char)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--white);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom, 0px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.progress{flex:1;max-width:360px;display:grid;gap:6px}
+.progress i{display:block;height:6px;border-radius:3px;background:var(--concrete);overflow:hidden}
+.progress i b{display:block;height:100%;background:var(--hivis);width:0;transition:width .25s ease}
+.progress span{font:500 12px var(--f-mono);color:var(--steel)}
+.saved{font-size:13px;color:var(--steel)}
+.btns{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:13px 22px;font:700 16px/1 var(--f-body);cursor:pointer}
+.btn:focus-visible,.add:focus-visible{outline:3px solid var(--char);outline-offset:3px}
+.btn-primary{background:var(--hivis);color:var(--char);box-shadow:inset 0 -3px 0 var(--hivis-deep)}
+.btn-primary:hover{background:#FFD633}
+.btn-line{background:var(--white);color:var(--char);box-shadow:inset 0 0 0 2px var(--char)}
+.btn[disabled]{opacity:.5;cursor:default}
+.err{grid-column:1/-1;color:var(--warn);font-weight:600;font-size:15px}
+.done-box{padding:48px 26px;text-align:left;display:grid;gap:14px}
+.done-box h2{font-size:44px;line-height:.95}
+.done-box ol{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--char-2)}
+.ref{font:500 14px var(--f-mono);background:var(--concrete);padding:4px 8px;border-radius:4px;justify-self:start}
+@media (max-width:560px){.saved{display:none}.btn{padding:12px 16px}}
+@media (prefers-reduced-motion:reduce){.progress i b{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1E2124" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span>Digital Oasis</a>
+    <small>Client onboarding</small>
+  </div>
+</header>
+
+<div class="head">
+  <div class="wrap">
+    <h1>Set up your front office</h1>
+    <p>This is everything we need to set up your AI Receptionist and AI Dispatcher. It takes about 15 minutes. Your answers are saved on this device as you go, so you can come back and finish later.</p>
+    <div class="meta"><span>About 15 minutes</span><span>Have your EIN and tech list ready</span><span>We go live 1 – 2 weeks after this</span></div>
+  </div>
+</div>
+
+<form id="ob" class="wrap layout" novalidate>
+  <ol class="rail" id="rail"></ol>
+  <div>
+
+  <!-- 1 Business -->
+  <section class="sheet step" data-title="Business">
+    <div class="sheet-head"><h2>Your business</h2><span class="n">Step 1 of 6</span><p>We use these details to register and verify your phone number with US carriers, so they must match your official records exactly.</p></div>
+    <div class="sheet-body">
+      <div class="f s4"><label class="req" for="legal_name">Legal business name</label><input id="legal_name" name="legal_name" required autocomplete="organization" placeholder="Westchester Electric Co. LLC"><span class="hint">Exactly as it appears on your IRS documents.</span></div>
+      <div class="f s2"><label for="dba">Trading name (DBA)</label><input id="dba" name="dba" placeholder="Westchester Electric"></div>
+      <div class="f s2"><label class="req" for="biz_type">Business type</label><select id="biz_type" name="biz_type" required><option value="">Choose…</option><option>LLC</option><option>Corporation</option><option>Sole proprietor</option><option>Partnership</option><option>Non-profit</option></select></div>
+      <div class="f s2"><label class="req" for="ein">EIN</label><input id="ein" name="ein" required inputmode="numeric" placeholder="12-3456789" pattern="\d{2}-?\d{7}"></div>
+      <div class="f s2"><label for="years">Years in business</label><input id="years" name="years" inputmode="numeric" placeholder="12"></div>
+      <div class="f s6"><label class="req" for="website">Website</label><input id="website" name="website" type="url" required placeholder="https://westchesterelectric.com"></div>
+      <div class="sub">Business address</div>
+      <div class="f s6"><label class="req" for="street">Street address</label><input id="street" name="street" required autocomplete="street-address" placeholder="255 Main St"><span class="hint">A physical address, not a PO box. Carriers check this.</span></div>
+      <div class="f s2"><label class="req" for="city">City</label><input id="city" name="city" required autocomplete="address-level2" placeholder="White Plains"></div>
+      <div class="f s2"><label class="req" for="state">State</label><input id="state" name="state" required autocomplete="address-level1" placeholder="NY" maxlength="2"></div>
+      <div class="f s2"><label class="req" for="zip">ZIP</label><input id="zip" name="zip" required autocomplete="postal-code" inputmode="numeric" placeholder="10601" pattern="\d{5}"></div>
+    </div>
+  </section>
+
+  <!-- 2 People -->
+  <section class="sheet step" data-title="Contacts" hidden>
+    <div class="sheet-head"><h2>Who we work with</h2><span class="n">Step 2 of 6</span><p>The authorized contact signs off on the phone number registration. The office contact gets alerts when a customer needs a person.</p></div>
+    <div class="sheet-body">
+      <div class="sub">Authorized contact (owner or manager)</div>
+      <div class="f"><label class="req" for="owner_name">Full name</label><input id="owner_name" name="owner_name" required autocomplete="name"></div>
+      <div class="f"><label class="req" for="owner_title">Job title</label><input id="owner_title" name="owner_title" required placeholder="Owner"></div>
+      <div class="f"><label class="req" for="owner_email">Email</label><input id="owner_email" name="owner_email" type="email" required autocomplete="email"></div>
+      <div class="f"><label class="req" for="owner_phone">Mobile</label><input id="owner_phone" name="owner_phone" type="tel" required autocomplete="tel" placeholder="(914) 555-0123"></div>
+      <div class="sub">Office alerts</div>
+      <div class="f"><label class="req" for="office_email">Office email for alerts</label><input id="office_email" name="office_email" type="email" required placeholder="office@yourcompany.com"><span class="hint">Emergencies, call-back requests and leads that didn't answer.</span></div>
+      <div class="f"><label class="req" for="office_phone">Office phone shown to customers</label><input id="office_phone" name="office_phone" type="tel" required placeholder="(914) 555-0100"></div>
+      <div class="f s6"><label for="handoff_notes">Who should handle urgent call-backs, and how fast?</label><textarea id="handoff_notes" name="handoff_notes" placeholder="Sarah in the office, within 15 minutes during business hours. After hours, text the on-call tech."></textarea></div>
+    </div>
+  </section>
+
+  <!-- 3 Services -->
+  <section class="sheet step" data-title="Services & area" hidden>
+    <div class="sheet-head"><h2>What you do and where</h2><span class="n">Step 3 of 6</span><p>This decides which jobs the AI books, which ones it hands to your office, and where you go.</p></div>
+    <div class="sheet-body">
+      <div class="f s6"><span class="lbl req">Which AI employees do you want?</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+          <label class="card-opt"><input type="checkbox" name="products" value="receptionist" checked><span><b>Ava · Receptionist</b><small>Answers your inbound calls 24/7</small></span></label>
+          <label class="card-opt"><input type="checkbox" name="products" value="dispatcher" checked><span><b>Alex · Dispatcher</b><small>Calls web leads back and books them</small></span></label>
+        </div></div>
+      <div class="f s6"><span class="lbl req">Trades</span>
+        <div class="chips" id="trades">
+          <label class="chip"><input type="checkbox" name="trades" value="Electrical"><span>Electrical</span></label>
+          <label class="chip"><input type="checkbox" name="trades" value="Plumbing"><span>Plumbing</span></label>
+          <label class="chip"><input type="checkbox" name="trades" value="Home renovation"><span>Home renovation</span></label>
+          <label class="chip"><input type="checkbox" name="trades" value="HVAC"><span>HVAC</span></label>
+          <label class="chip"><input type="checkbox" name="trades" value="Roofing"><span>Roofing</span></label>
+          <label class="chip"><input type="checkbox" name="trades" value="Other"><span>Other</span></label>
+        </div></div>
+      <div class="f s6"><label class="req" for="services">Jobs you take</label><textarea id="services" name="services" required placeholder="Panel upgrades, breaker problems, EV chargers, lighting, water heaters, leaks, drain cleaning…"></textarea></div>
+      <div class="f s6"><label for="no_jobs">Jobs you do NOT take</label><textarea id="no_jobs" name="no_jobs" placeholder="Commercial jobs, septic, new construction…"></textarea></div>
+      <div class="f s6"><label class="req" for="zips">ZIP codes you serve</label><textarea id="zips" name="zips" required placeholder="10601, 10603, 10604, 10605, 10606, 10607"></textarea><span class="hint">Separate with commas. You can group them into zones in the tech list.</span></div>
+      <div class="sub">Business hours (Eastern)</div>
+      <div class="hours" id="hours"></div>
+      <div class="sub">Booking rules</div>
+      <div class="f s2"><label for="window">Arrival window</label><select id="window" name="window"><option>2 hours</option><option>3 hours</option><option>4 hours</option></select></div>
+      <div class="f s2"><label for="notice">Earliest booking</label><select id="notice" name="notice"><option>Same day if free</option><option>Next day</option><option>48 hours</option></select></div>
+      <div class="f s2"><label for="emergency">Emergency service?</label><select id="emergency" name="emergency"><option>Yes, 24/7</option><option>Yes, business hours only</option><option>No</option></select></div>
+      <div class="f s6"><label for="price_line">What should the AI say about price?</label><input id="price_line" name="price_line" value="The technician will give you an upfront price before starting any work."><span class="hint">The AI never quotes prices. You can add a call-out fee here if you charge one.</span></div>
+    </div>
+  </section>
+
+  <!-- 4 Techs -->
+  <section class="sheet step" data-title="Technicians" hidden>
+    <div class="sheet-head"><h2>Your technicians</h2><span class="n">Step 4 of 6</span><p>The Dispatcher matches each job to a tech by skill and area, then checks their Google Calendar. Each tech needs a Google Calendar you can share with us.</p></div>
+    <div class="sheet-body">
+      <div class="techs" id="techs"></div>
+      <button type="button" class="add" id="add-tech">+ Add technician</button>
+    </div>
+  </section>
+
+  <!-- 5 Phone & brand -->
+  <section class="sheet step" data-title="Phone & brand" hidden>
+    <div class="sheet-head"><h2>Phone number and brand</h2><span class="n">Step 5 of 6</span><p>Calls need a verified number so customers' phones don't flag them as spam. Your emails use your logo and colors.</p></div>
+    <div class="sheet-body">
+      <div class="f"><label class="req" for="main_number">Your main business number</label><input id="main_number" name="main_number" type="tel" required placeholder="(914) 555-0100"></div>
+      <div class="f"><label for="carrier">Who provides that line?</label><input id="carrier" name="carrier" placeholder="Verizon, RingCentral, Comcast…"></div>
+      <div class="f s6"><span class="lbl req">Number setup</span>
+        <div style="display:grid;gap:10px">
+          <label class="card-opt"><input type="radio" name="number_path" value="new_verified" checked><span><b>Give me a new local number (recommended)</b><small>We register it under your business so calls show as verified. Your main line forwards to it when you can't pick up.</small></span></label>
+          <label class="card-opt"><input type="radio" name="number_path" value="forward_only"><span><b>Keep my number, forward calls</b><small>For the Receptionist only. Outbound calls still need a verified number.</small></span></label>
+          <label class="card-opt"><input type="radio" name="number_path" value="not_sure"><span><b>Not sure, help me choose</b><small>We'll go through it on the setup call.</small></span></label>
+        </div></div>
+      <div class="f s6"><span class="lbl">When should the Receptionist answer?</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="answer_when" value="after_hours" checked><span>After hours</span></label>
+          <label class="chip"><input type="checkbox" name="answer_when" value="weekends" checked><span>Weekends</span></label>
+          <label class="chip"><input type="checkbox" name="answer_when" value="busy_or_no_answer"><span>When the office is busy or doesn't pick up</span></label>
+          <label class="chip"><input type="checkbox" name="answer_when" value="always"><span>Every call</span></label>
+        </div></div>
+      <div class="sub">Brand</div>
+      <div class="f"><label for="logo">Logo (PNG or JPG, under 1 MB)</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml"><span class="hint" id="logo-err" role="alert"></span><div class="logo-prev" id="logo-prev" hidden><img id="logo-img" alt="Logo preview"><button type="button" class="link-btn" id="logo-clear">Remove</button></div></div>
+      <div class="f"><label for="brand_color">Brand color</label><input id="brand_color" name="brand_color" type="color" value="#1E2124" style="height:46px;padding:4px"></div>
+      <div class="f s6"><label for="crm_now">What do you use today to book jobs?</label><input id="crm_now" name="crm_now" placeholder="Paper calendar, Jobber, Housecall Pro, ServiceTitan, Google Calendar…"></div>
+    </div>
+  </section>
+
+  <!-- 6 Review -->
+  <section class="sheet step" data-title="Review & send" hidden>
+    <div class="sheet-head"><h2>Check and send</h2><span class="n">Step 6 of 6</span><p>Check everything below. You can click any section to go back and change it.</p></div>
+    <div class="sheet-body">
+      <div class="summary" id="summary"></div>
+      <label class="agree"><input type="checkbox" name="agree_authorized" required><span>I'm authorized to act for this business, and the information above is correct.</span></label>
+      <label class="agree"><input type="checkbox" name="agree_calls" required><span>I understand the AI calls customers who asked to be contacted, only during legal calling hours, and tells them it is an AI assistant and that calls may be recorded.</span></label>
+      <label class="agree"><input type="checkbox" name="agree_forms" required><span>I'll add the consent checkbox Digital Oasis provides to my website forms before the Dispatcher goes live.</span></label>
+      <div class="err" id="send-err" role="alert" hidden></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="done" hidden>
+    <div class="done-box">
+      <h2>Thanks, we've got it</h2>
+      <p>Here's what happens next:</p>
+      <ol>
+        <li>Within one business day we book a 30-minute setup call with you.</li>
+        <li>We register and verify your phone number. This takes 1 – 2 weeks.</li>
+        <li>We set up your account, connect your techs' calendars and test calls with you.</li>
+        <li>You run a 1 – 2 week pilot where your office checks every booking.</li>
+      </ol>
+      <span class="ref" id="ref"></span>
+    </div>
+  </section>
+
+  </div>
+</form>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="progress"><i><b id="pbar"></b></i><span id="ptext">Step 1 of 6</span></div>
+    <span class="saved" id="saved"></span>
+    <div class="btns">
+      <button type="button" class="btn btn-line" id="back">Back</button>
+      <button type="button" class="btn btn-primary" id="next">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('ob');
+  const steps = [...document.querySelectorAll('.step')];
+  const rail = document.getElementById('rail');
+  const KEY = 'do-onboarding-v1';
+  let cur = 0, logoData = '', doneSteps = new Set();
+
+  /* ---- Hours rows ---- */
+  const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const hours = document.getElementById('hours');
+  DAYS.forEach((d, i) => {
+    const k = d.slice(0,3).toLowerCase();
+    const weekend = i > 4;
+    const row = document.createElement('div'); row.className = 'hours-row';
+    row.innerHTML = `<label for="h_${k}_open">${d}</label>
+      <label class="closed"><input type="checkbox" name="h_${k}_closed" ${i === 6 ? 'checked' : ''}> Closed</label>
+      <input id="h_${k}_open" name="h_${k}_open" type="time" value="${weekend ? '09:00' : '08:00'}" aria-label="${d} opens">
+      <input name="h_${k}_close" type="time" value="${weekend ? '14:00' : '17:00'}" aria-label="${d} closes">`;
+    hours.appendChild(row);
+  });
+
+  /* ---- Technicians ---- */
+  const techs = document.getElementById('techs');
+  const SKILLS = ['Electrical','Plumbing','Renovation','HVAC'];
+  let techSeq = 0;
+  function addTech(t = {}){
+    const id = ++techSeq;
+    const el = document.createElement('div'); el.className = 'tech'; el.dataset.id = id;
+    el.innerHTML = `
+      <div class="tech-head"><b>Technician</b><button type="button" class="link-btn">Remove</button></div>
+      <div class="f s2"><label class="req" for="t${id}_name">Name</label><input id="t${id}_name" data-k="name" required placeholder="Dave Rodriguez"></div>
+      <div class="f s2"><label for="t${id}_phone">Mobile</label><input id="t${id}_phone" data-k="phone" type="tel" placeholder="(914) 555-0144"></div>
+      <div class="f s2"><label class="req" for="t${id}_cal">Google Calendar email</label><input id="t${id}_cal" data-k="calendar" type="email" required placeholder="dave@gmail.com"></div>
+      <div class="f s6"><span class="lbl">Skills</span><div class="chips">${SKILLS.map(s => `<label class="chip"><input type="checkbox" data-k="skills" value="${s}"><span>${s}</span></label>`).join('')}</div></div>
+      <div class="f s4"><label for="t${id}_zips">ZIP codes or zone they cover</label><input id="t${id}_zips" data-k="zips" placeholder="10601, 10603, 10605 or 'Zone 2'"></div>
+      <div class="f s2"><label for="t${id}_max">Max jobs per day</label><input id="t${id}_max" data-k="max_jobs" inputmode="numeric" placeholder="4"></div>`;
+    el.querySelector('.link-btn').addEventListener('click', () => { if (techs.children.length > 1){ el.remove(); save(); } });
+    techs.appendChild(el);
+    for (const [k, v] of Object.entries(t)){
+      if (k === 'skills') el.querySelectorAll('[data-k=skills]').forEach(c => c.checked = v.includes(c.value));
+      else { const inp = el.querySelector(`[data-k=${k}]`); if (inp) inp.value = v; }
+    }
+  }
+  document.getElementById('add-tech').addEventListener('click', () => { addTech(); save(); });
+  function readTechs(){
+    return [...techs.children].map(el => {
+      const t = {};
+      el.querySelectorAll('[data-k]').forEach(inp => {
+        if (inp.dataset.k === 'skills'){ (t.skills ||= []); if (inp.checked) t.skills.push(inp.value); }
+        else t[inp.dataset.k] = inp.value.trim();
+      });
+      return t;
+    });
+  }
+
+  /* ---- Logo ---- */
+  const logo = document.getElementById('logo'), lp = document.getElementById('logo-prev'), li = document.getElementById('logo-img');
+  logo.addEventListener('change', () => {
+    const f = logo.files[0]; if (!f) return;
+    if (f.size > 1024 * 1024){ alertInline('That logo is over 1 MB. Please use a smaller file.'); logo.value = ''; return; }
+    const r = new FileReader();
+    r.onload = () => { logoData = r.result; li.src = logoData; lp.hidden = false; save(); };
+    r.readAsDataURL(f);
+  });
+  document.getElementById('logo-clear').addEventListener('click', () => { logoData = ''; logo.value = ''; lp.hidden = true; save(); });
+  function alertInline(msg){ const e = document.getElementById('logo-err'); e.textContent = msg; e.style.color = 'var(--warn)'; }
+
+  /* ---- Collect ---- */
+  function collect(){
+    const fd = new FormData(form), d = {};
+    for (const [k, v] of fd.entries()){
+      if (v instanceof File) continue;
+      if (['products','trades','answer_when'].includes(k)) (d[k] ||= []).push(v);
+      else d[k] = typeof v === 'string' ? v.trim() : v;
+    }
+    ['products','trades','answer_when'].forEach(k => d[k] ||= []);
+    d.hours = {};
+    DAYS.forEach(day => { const k = day.slice(0,3).toLowerCase();
+      d.hours[day] = form[`h_${k}_closed`].checked ? 'Closed' : `${form[`h_${k}_open`].value} – ${form[`h_${k}_close`].value}`;
+      delete d[`h_${k}_open`]; delete d[`h_${k}_close`]; delete d[`h_${k}_closed`]; });
+    d.technicians = readTechs();
+    d.logo = logoData;
+    return d;
+  }
+
+  /* ---- Save draft on this device ---- */
+  const savedEl = document.getElementById('saved');
+  let saveT;
+  function save(){
+    clearTimeout(saveT);
+    saveT = setTimeout(() => {
+      try {
+        const all = {};
+        form.querySelectorAll('input[name],select[name],textarea[name]').forEach(el => {
+          if (el.type === 'file') return;
+          if (el.type === 'checkbox' || el.type === 'radio') (all[el.name] ||= {})[el.value + '|' + (el.type)] = el.checked;
+          else all[el.name] = el.value;
+        });
+        localStorage.setItem(KEY, JSON.stringify({all, techs: readTechs(), logo: logoData, cur}));
+        savedEl.textContent = 'Draft saved on this device';
+      } catch (e) {}
+    }, 400);
+  }
+  function restore(){
+    let s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!s){ addTech(); return; }
+    for (const [name, v] of Object.entries(s.all || {})){
+      const els = form.querySelectorAll(`[name="${CSS.escape(name)}"]`);
+      els.forEach(el => {
+        if (el.type === 'checkbox' || el.type === 'radio'){ const key = el.value + '|' + el.type; if (v && key in v) el.checked = v[key]; }
+        else if (typeof v === 'string') el.value = v;
+      });
+    }
+    (s.techs && s.techs.length ? s.techs : [{}]).forEach(addTech);
+    if (s.logo){ logoData = s.logo; li.src = logoData; lp.hidden = false; }
+    savedEl.textContent = 'Draft restored';
+  }
+  form.addEventListener('input', save); form.addEventListener('change', save);
+
+  /* ---- Validation per step ---- */
+  function validate(i){
+    const s = steps[i]; let ok = true, first = null;
+    s.querySelectorAll('input[required],select[required],textarea[required]').forEach(el => {
+      let bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.validity && !el.validity.valid);
+      el.classList.toggle('bad', bad);
+      if (bad){ ok = false; first ||= el; }
+    });
+    if (i === 2){
+      const p = s.querySelectorAll('[name=products]:checked').length, t = s.querySelectorAll('[name=trades]:checked').length;
+      if (!p || !t){ ok = false; first ||= s.querySelector(!p ? '[name=products]' : '[name=trades]'); }
+      s.querySelector('#trades').style.outline = t ? '' : '2px solid var(--warn)';
+    }
+    if (first){ first.focus({preventScroll:true}); first.scrollIntoView({block:'center', behavior:'smooth'}); }
+    return ok;
+  }
+
+  /* ---- Summary ---- */
+  const LABELS = {legal_name:'Legal name', dba:'Trading name', biz_type:'Business type', ein:'EIN', years:'Years in business', website:'Website',
+    street:'Street', city:'City', state:'State', zip:'ZIP', owner_name:'Authorized contact', owner_title:'Title', owner_email:'Email', owner_phone:'Mobile',
+    office_email:'Office alerts', office_phone:'Office phone', handoff_notes:'Urgent call-backs', products:'AI employees', trades:'Trades', services:'Jobs taken',
+    no_jobs:'Jobs not taken', zips:'ZIP codes', window:'Arrival window', notice:'Earliest booking', emergency:'Emergency service', price_line:'Price line',
+    main_number:'Main number', carrier:'Line provider', number_path:'Number setup', answer_when:'Receptionist answers', brand_color:'Brand color', crm_now:'Books jobs with'};
+  const GROUPS = [[0,['legal_name','dba','biz_type','ein','years','website','street','city','state','zip']],
+    [1,['owner_name','owner_title','owner_email','owner_phone','office_email','office_phone','handoff_notes']],
+    [2,['products','trades','services','no_jobs','zips','window','notice','emergency','price_line']],
+    [3,[]],[4,['main_number','carrier','number_path','answer_when','brand_color','crm_now']]];
+  const NICE = {receptionist:'Ava · Receptionist', dispatcher:'Alex · Dispatcher', new_verified:'New verified local number', forward_only:'Keep my number, forward calls', not_sure:'Not sure, help me choose', after_hours:'After hours', weekends:'Weekends', busy_or_no_answer:'When the office is busy', always:'Every call'};
+  const nice = v => NICE[v] || v;
+  function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function renderSummary(){
+    const d = collect(), box = document.getElementById('summary'); box.innerHTML = '';
+    GROUPS.forEach(([si, keys]) => {
+      const b = document.createElement('div'); b.className = 'sum-block';
+      let rowsHtml = '';
+      if (si === 3){
+        rowsHtml = d.technicians.map((t, n) => `<dt>${esc(t.name || 'Technician ' + (n+1))}</dt><dd>${esc([t.skills.join(', '), t.zips, t.calendar, t.max_jobs && t.max_jobs + ' jobs/day'].filter(Boolean).join(' · '))}</dd>`).join('');
+      } else {
+        rowsHtml = keys.filter(k => d[k] && (!Array.isArray(d[k]) || d[k].length)).map(k => `<dt>${LABELS[k]}</dt><dd>${esc(Array.isArray(d[k]) ? d[k].map(nice).join(', ') : nice(d[k]))}</dd>`).join('');
+        if (si === 2) rowsHtml += `<dt>Hours</dt><dd>${esc(Object.entries(d.hours).map(([k,v]) => k.slice(0,3) + ' ' + v).join('\n'))}</dd>`;
+      }
+      b.innerHTML = `<h3><span>${steps[si].dataset.title}</span><button type="button" class="link-btn">Edit</button></h3><dl>${rowsHtml || '<dt>—</dt><dd>Nothing entered</dd>'}</dl>`;
+      b.querySelector('button').addEventListener('click', () => go(si));
+      box.appendChild(b);
+    });
+  }
+
+  /* ---- Navigation ---- */
+  steps.forEach((s, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = `<span>${i+1}</span><span>${s.dataset.title}</span>`;
+    b.addEventListener('click', () => { if (i <= cur || [...Array(i).keys()].every(k => doneSteps.has(k))) go(i); else if (validate(cur)) { doneSteps.add(cur); go(Math.min(i, cur + 1)); } });
+    li.appendChild(b); rail.appendChild(li);
+  });
+  const railBtns = [...rail.querySelectorAll('button')];
+  const back = document.getElementById('back'), next = document.getElementById('next');
+  function go(i){
+    cur = i;
+    steps.forEach((s, k) => s.hidden = k !== i);
+    railBtns.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', doneSteps.has(k) && k !== i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    back.disabled = i === 0;
+    next.textContent = i === steps.length - 1 ? 'Send to Digital Oasis' : 'Next';
+    document.getElementById('pbar').style.width = ((i) / (steps.length - 1) * 100) + '%';
+    document.getElementById('ptext').textContent = `Step ${i+1} of ${steps.length}`;
+    if (i === steps.length - 1) renderSummary();
+    window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    save();
+  }
+  back.addEventListener('click', () => go(Math.max(0, cur - 1)));
+  next.addEventListener('click', async () => {
+    if (!validate(cur)) return;
+    doneSteps.add(cur);
+    if (cur < steps.length - 1) return go(cur + 1);
+    // submit
+    const err = document.getElementById('send-err'); err.hidden = true;
+    next.disabled = true; next.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/onboard', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(collect())});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Request failed');
+      steps.forEach(s => s.hidden = true);
+      document.getElementById('done').hidden = false;
+      document.getElementById('ref').textContent = 'Reference: ' + (j.ref || '—');
+      document.getElementById('bar').hidden = true;
+      rail.hidden = true;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      window.scrollTo({top: 0});
+    } catch (e) {
+      err.textContent = "We couldn't send this just now. Your answers are saved on this device, so please try again in a minute.";
+      err.hidden = false;
+      next.disabled = false; next.textContent = 'Send to Digital Oasis';
+    }
+  });
+
+  restore();
+  let start = 0; try { start = Math.min(JSON.parse(localStorage.getItem(KEY) || '{}').cur || 0, steps.length - 1); } catch (e) {}
+  for (let k = 0; k < start; k++) doneSteps.add(k);
+  go(start);
+})();
+</script>
+</body>
+</html>
