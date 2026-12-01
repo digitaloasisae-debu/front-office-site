@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Oasis Front Office</title>
+<meta name="description" content="AI Receptionist and AI Dispatcher for home-service businesses. Every call answered, every web lead called back in under a minute, every job booked on the right tech's calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed dark "night dispatch" bands; 3D call network in the hero; content on a 1160px grid. */
+:root{
+  --ink:#0C1524; --ink-2:#122036; --panel:#16273F; --line:#24395A;
+  --text:#EAF0F8; --muted:#93A6C0; --dim:#5F7593;
+  --amber:#FFB547; --amber-ink:#2A1A00; --teal:#40CFC4; --red:#FF6B5E;
+  --f-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-mono:'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --radius:14px; --max:1160px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-0.02em}
+p{margin:0}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 22px;font:600 15px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.btn-primary{background:var(--amber);color:var(--amber-ink)}
+.btn-primary:hover{background:#FFC46E}
+.btn-ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--muted)}
+
+/* Nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--ink)}
+.nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:50;background:color-mix(in srgb, var(--ink) 82%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb, var(--line) 60%, transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px/1 var(--f-display);text-decoration:none;letter-spacing:-.02em}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg, var(--teal), var(--amber), var(--teal));position:relative}
+.brand-mark::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ink)}
+.brand small{font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.06em;margin-left:2px}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+@media (max-width:860px){.nav-links{display:none}.nav .btn{padding:11px 16px;font-size:14px}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1200px 600px at 75% 40%, #16304F 0%, var(--ink) 65%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;padding-block:96px 88px;pointer-events:none}
+.hero .wrap > *{pointer-events:auto}
+.hero h1{font-size:clamp(42px, 6.4vw, 80px);line-height:.98;font-weight:800;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:34em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:36px;font:500 13px var(--f-mono);color:var(--dim)}
+.trust span::before{content:"● ";color:var(--teal)}
+.live-card{align-self:end;justify-self:end;width:min(380px,100%);background:color-mix(in srgb, var(--panel) 88%, transparent);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;backdrop-filter:blur(6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.live-head{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--f-mono);color:var(--muted);margin-bottom:12px}
+.live-dot{display:inline-flex;align-items:center;gap:8px;color:var(--teal)}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(64,207,196,.6);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(64,207,196,.55)}80%,100%{box-shadow:0 0 0 10px rgba(64,207,196,0)}}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.events li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline}
+.events time{font:500 12px var(--f-mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.events b{font-weight:600}
+.events .ok{color:var(--teal)}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:64px 56px}
+  .live-card{justify-self:start}
+}
+
+/* Sections */
+section{padding-block:96px}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin-top:14px}
+.sec-head p{color:var(--muted);font-size:18px;margin-top:16px}
+
+/* Employees */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.emp{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.emp::before{content:"";position:absolute;width:280px;height:280px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle, var(--glow) 0%, transparent 70%);opacity:.35}
+.emp.rec{--glow:var(--teal)} .emp.dis{--glow:var(--amber)}
+.emp-top{display:flex;align-items:center;gap:16px}
+.avatar{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 22px var(--f-display);color:var(--ink);background:var(--glow)}
+.emp h3{font-size:28px}
+.emp .role{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.emp > p{color:var(--muted);font-size:17px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px}
+.checks li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:6px;background:color-mix(in srgb, var(--glow) 22%, transparent);box-shadow:inset 0 0 0 1px var(--glow);
+  -webkit-mask:none}
+.checks b{font-weight:600}
+.emp .tag{margin-top:auto;font:500 13px var(--f-mono);color:var(--dim);border-top:1px dashed var(--line);padding-top:16px}
+@media (max-width:860px){.team{grid-template-columns:1fr}.emp{padding:24px}}
+
+/* Call transcript */
+.call{background:var(--ink-2);border-block:1px solid var(--line)}
+.call-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.call-copy p{color:var(--muted);font-size:17px;margin-top:16px}
+.call-copy ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px;font:500 14px var(--f-mono);color:var(--muted)}
+.call-copy li span{color:var(--amber)}
+.phone{background:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.phone-bar{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--f-mono);color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.wave{display:flex;gap:3px;align-items:center;height:18px}
+.wave i{width:3px;border-radius:2px;background:var(--teal);height:30%;animation:wv 1.1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.25s}.wave i:nth-child(4){animation-delay:.4s}.wave i:nth-child(5){animation-delay:.15s}
+@keyframes wv{0%,100%{height:25%}50%{height:100%}}
+.lines{display:grid;gap:12px;min-height:420px;align-content:start}
+.msg{max-width:86%;padding:11px 14px;border-radius:14px;font-size:15px;line-height:1.5}
+.msg.ai{background:var(--panel);border-top-left-radius:4px}
+.msg.cu{background:color-mix(in srgb, var(--amber) 16%, var(--ink));justify-self:end;border-top-right-radius:4px}
+.msg small{display:block;font:500 11px var(--f-mono);letter-spacing:.08em;color:var(--dim);margin-bottom:3px;text-transform:uppercase}
+.tool{justify-self:center;font:500 12px var(--f-mono);color:var(--teal);border:1px dashed color-mix(in srgb, var(--teal) 50%, transparent);border-radius:999px;padding:6px 12px}
+.replay{margin-top:14px;background:none;border:0;color:var(--muted);font:500 13px var(--f-mono);cursor:pointer;padding:6px 0}
+.replay:hover{color:var(--text)}
+@media (max-width:900px){.call-grid{grid-template-columns:1fr;gap:36px}.lines{min-height:0}}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.flow li{list-style:none;padding:28px 24px 30px;border-right:1px solid var(--line);position:relative;counter-increment:s;background:var(--ink)}
+.flow li:last-child{border-right:0}
+.flow li::before{content:"0" counter(s);font:500 13px var(--f-mono);color:var(--amber);display:block;margin-bottom:28px}
+.flow h3{font-size:21px;margin-bottom:10px}
+.flow p{color:var(--muted);font-size:15px}
+.flow .t{display:inline-block;margin-top:16px;font:500 12px var(--f-mono);color:var(--teal)}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow li:nth-child(2){border-right:0}.flow li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.flow li{border-right:0;border-bottom:1px solid var(--line)}.flow li:last-child{border-bottom:0}}
+
+/* Rules strip */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.rule{padding:24px;border-radius:var(--radius);background:var(--ink-2);border:1px solid var(--line)}
+.rule .k{font:500 28px/1 var(--f-display);font-weight:800;color:var(--text)}
+.rule .k span{color:var(--amber)}
+.rule p{color:var(--muted);font-size:15px;margin-top:10px}
+@media (max-width:860px){.rules{grid-template-columns:1fr}}
+
+/* Integrations */
+.stack{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink-2);font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:820px}
+details{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font:600 17px var(--f-body);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 22px/1 var(--f-mono);color:var(--amber)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding-bottom:20px;max-width:65ch}
+
+/* Demo form */
+.demo{background:linear-gradient(180deg, var(--ink) 0%, #10203A 100%);border-top:1px solid var(--line)}
+.demo-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.demo-copy p{color:var(--muted);font-size:18px;margin-top:16px}
+.demo-copy ol{margin:28px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:8px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font:500 13px var(--f-body);color:var(--muted)}
+input,select,textarea{width:100%;background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:400 15px var(--f-body)}
+textarea{resize:vertical;min-height:84px}
+.consent{grid-column:1/-1;display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:13px;color:var(--muted);line-height:1.5}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--amber)}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.status{font-size:14px;color:var(--muted)}
+.status.ok{color:var(--teal)} .status.err{color:var(--red)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:900px){.demo-grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:560px){form{grid-template-columns:1fr;padding:20px}}
+
+footer{border-top:1px solid var(--line);padding-block:36px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (prefers-reduced-motion:reduce){.live-dot i,.wave i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Digital Oasis home"><span class="brand-mark" aria-hidden="true"></span>Digital Oasis <small>FRONT OFFICE</small></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#team">AI employees</a>
+      <a href="#call">Hear a call</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#demo">Book a free demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">AI front office for home services</div>
+        <h1>Every call answered.<br>Every job <em>booked.</em></h1>
+        <p class="lede">Two AI employees for electricians, plumbers and remodelers. Your Receptionist picks up every inbound call. Your Dispatcher calls every web lead back in under a minute and books the job on the right technician's calendar.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#demo">Get a demo call from Alex</a>
+          <a class="btn btn-ghost" href="#call">Hear a real booking</a>
+        </div>
+        <div class="trust"><span>Works with GoHighLevel</span><span>Books into Google Calendar</span><span>Answers 24/7</span></div>
+      </div>
+      <aside class="live-card" aria-label="Example of a dispatch timeline">
+        <div class="live-head"><span class="live-dot"><i></i>LIVE DISPATCH</span><span>Tue · ET</span></div>
+        <ol class="events">
+          <li><time>9:02:10</time><span>Web form: <b>breaker keeps tripping</b>, White Plains 10601</span></li>
+          <li><time>9:02:41</time><span>Alex calls Munir back</span></li>
+          <li><time>9:04:05</time><span>Matched <b>Dave R.</b> (electrical, Zone 2)</span></li>
+          <li><time>9:05:12</time><span class="ok">Booked Wed 2 – 4 PM · email sent</span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Meet the team</div>
+        <h2>Two AI employees. One job: keep your trucks full.</h2>
+        <p>They work inside the tools you already use, hand off to your office when a person is needed, and never quote a price they shouldn't.</p>
+      </div>
+      <div class="team">
+        <article class="emp rec">
+          <div class="emp-top"><div class="avatar" aria-hidden="true">A</div><div><h3>Ava</h3><div class="role">AI Receptionist · inbound</div></div></div>
+          <p>Answers your business line on the first ring, day or night, and turns callers into booked jobs instead of voicemails.</p>
+          <ul class="checks">
+            <li><span><b>Answers every call</b> 24/7, including evenings, weekends and overflow when your office is busy.</span></li>
+            <li><span><b>Books the visit</b> straight into the right tech's calendar while the caller is on the line.</span></li>
+            <li><span><b>Answers common questions</b> about services, areas you cover and opening hours.</span></li>
+            <li><span><b>Spots emergencies</b> like gas smells or active flooding and routes them to a person right away.</span></li>
+            <li><span><b>Takes clean messages</b> into your CRM with a call summary and recording.</span></li>
+          </ul>
+          <div class="tag">Replaces: missed calls, voicemail, after-hours answering service</div>
+        </article>
+        <article class="emp dis">
+          <div class="emp-top"><div class="avatar" aria-hidden="true">A</div><div><h3>Alex</h3><div class="role">AI Dispatcher · outbound</div></div></div>
+          <p>Calls every new web lead back while they're still on your site, qualifies the job and books it with the best-fit technician.</p>
+          <ul class="checks">
+            <li><span><b>Calls leads back in under a minute</b> after they fill in your website form.</span></li>
+            <li><span><b>Asks the right questions</b> for electrical, plumbing or renovation jobs, one at a time.</span></li>
+            <li><span><b>Assigns the right tech</b> by skill, service area and real calendar availability.</span></li>
+            <li><span><b>Retries no-answers</b> after 10 minutes and 2 hours, only inside legal calling hours.</span></li>
+            <li><span><b>Updates GoHighLevel</b>: pipeline stage, notes, call memory and a branded confirmation email.</span></li>
+          </ul>
+          <div class="tag">Replaces: slow callbacks, lost web leads, manual dispatching</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="call" class="call">
+    <div class="wrap call-grid">
+      <div class="call-copy">
+        <div class="eyebrow">Hear a call</div>
+        <h2 style="font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin-top:14px">From web form to booked job in about three minutes.</h2>
+        <p>This is how Alex handles a typical lead. It confirms the job, checks live calendars, offers real windows and books the one the customer picks. You see the whole thing in your CRM afterwards.</p>
+        <ul>
+          <li><span>check_availability</span> → open windows from your techs' Google Calendars</li>
+          <li><span>book_appointment</span> → calendar event, CRM update, confirmation email</li>
+          <li><span>request_human</span> → emergencies, pricing, complaints go to your office</li>
+        </ul>
+      </div>
+      <div class="phone" aria-label="Example call transcript">
+        <div class="phone-bar"><span>Alex → Munir A. · 2:58</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="lines" id="lines"></div>
+        <button class="replay" id="replay" type="button">↻ Replay call</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How it works</div>
+        <h2>Set up once. Runs every day.</h2>
+        <p>We build it for you in your own GoHighLevel account, connect your technicians' calendars and your business phone number, and test it with you before any customer hears it.</p>
+      </div>
+      <ol class="flow" style="margin:0;padding:0">
+        <li><h3>A lead comes in</h3><p>A customer calls your number or fills in the form on your website.</p><span class="t">Ava answers · Alex calls back</span></li>
+        <li><h3>The job is qualified</h3><p>The AI confirms the problem, the address and how urgent it is. Emergencies go straight to a person.</p><span class="t">2–3 short questions</span></li>
+        <li><h3>The right tech is picked</h3><p>Matched by skill and ZIP code, then checked against live Google Calendar availability.</p><span class="t">Skill · area · availability</span></li>
+        <li><h3>It's booked and logged</h3><p>Calendar event created, CRM updated, customer emailed. If nobody answers, it tries again later.</p><span class="t">Booked · No answer · Needs human</span></li>
+      </ol>
+      <div class="rules">
+        <div class="rule"><div class="k">8 AM – 8 PM <span>ET</span></div><p>Outbound calls only go out inside legal calling hours. Leads that come in at night are called first thing in the morning.</p></div>
+        <div class="rule"><div class="k">3 <span>tries</span></div><p>No answer? Alex tries again after 10 minutes, then after 2 hours, then flags the lead for your office.</p></div>
+        <div class="rule"><div class="k">0 <span>made-up prices</span></div><p>The AI never quotes prices. Your technician gives an upfront price on site before any work starts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="eyebrow">Works with your tools</div>
+        <h2 style="font-size:clamp(26px,3vw,36px)">No new software for your team to learn.</h2>
+      </div>
+      <div class="stack">
+        <span class="chip" style="--c:#40CFC4"><i></i>GoHighLevel CRM</span>
+        <span class="chip" style="--c:#FFB547"><i></i>Google Calendar</span>
+        <span class="chip" style="--c:#8FB3FF"><i></i>Your business phone number</span>
+        <span class="chip" style="--c:#FF8F7A"><i></i>Website forms</span>
+        <span class="chip" style="--c:#B7E36B"><i></i>Gmail confirmations</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Questions</div>
+        <h2>What owners ask us first</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Will my customers know they're talking to AI?</summary><p>Yes. Ava and Alex introduce themselves as AI assistants and say so honestly if asked. If a customer wants a person, they hand the call to your office straight away.</p></details>
+        <details><summary>What happens with emergencies?</summary><p>For gas smells, smoke, sparking or anyone hurt, the AI tells the caller to call 911. For active flooding it walks them through shutting off the water and alerts your office immediately. Emergencies are never booked into a normal slot.</p></details>
+        <details><summary>Which trades does it work for?</summary><p>Electrical, plumbing and home renovation out of the box. HVAC, roofing and other trades can be added by giving the AI the right questions for that trade.</p></details>
+        <details><summary>Do I need GoHighLevel?</summary><p>We set everything up for you inside a GoHighLevel account that we manage, so there is nothing extra for you to buy or learn. Your team sees leads, call notes and bookings there.</p></details>
+        <details><summary>Will it call from my number?</summary><p>Yes. We register and verify your business number with the carriers so calls show as trusted and reach your customers' phones instead of being flagged as spam.</p></details>
+        <details><summary>How long does setup take?</summary><p>Usually one to two weeks, most of it spent on number verification. We then run a short pilot where your office checks every booking before it goes fully live.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo">
+    <div class="wrap demo-grid">
+      <div class="demo-copy">
+        <div class="eyebrow">Free demo</div>
+        <h2 style="font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin-top:14px">Get a call from Alex and book a test job.</h2>
+        <p>Fill in the form as if you were one of your own customers. We'll set up a live demo and walk you through what your setup would look like.</p>
+        <ol>
+          <li>Tell us about your business.</li>
+          <li>We book a 20-minute demo call with you.</li>
+          <li>You hear Alex book a job, then see it land in the calendar and CRM.</li>
+        </ol>
+      </div>
+      <form id="demo-form" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required placeholder="Munir Ahmad"></div>
+        <div class="field"><label for="f-business">Business name</label><input id="f-business" name="business" autocomplete="organization" required placeholder="Westchester Electric Co."></div>
+        <div class="field"><label for="f-phone">Mobile phone (US)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(914) 555-0123"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+        <div class="field"><label for="f-trade">Main trade</label>
+          <select id="f-trade" name="trade">
+            <option>Electrical</option><option>Plumbing</option><option>Home renovation</option><option>HVAC</option><option>Other</option>
+          </select></div>
+        <div class="field"><label for="f-want">Interested in</label>
+          <select id="f-want" name="interest">
+            <option>Receptionist and Dispatcher</option><option>AI Receptionist</option><option>AI Dispatcher</option>
+          </select></div>
+        <div class="field full"><label for="f-notes">Anything we should know? (optional)</label><textarea id="f-notes" name="notes" placeholder="Number of techs, areas you cover, the CRM you use today"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-company-site">Leave empty</label><input id="f-company-site" name="company_site" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required><span>I agree that Digital Oasis may call and text me at this number, including with automated or AI calls, about this demo. Consent is not a condition of purchase. Message and data rates may apply.</span></label>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" id="f-submit">Request my demo</button>
+          <span class="status" id="f-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Digital Oasis. AI Receptionist and AI Dispatcher for home-service businesses.</span>
+    <span>Calls may be recorded for quality.</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Call transcript player ---------- */
+(function(){
+  const script = [
+    ['ai','Alex','Hi, is this Munir?'],
+    ['cu','Munir','Yes, speaking.'],
+    ['ai','Alex',"This is Alex, an AI assistant from Westchester Electric. You asked about a kitchen breaker that keeps tripping. Have you got two minutes to get it booked in?"],
+    ['cu','Munir','Sure. It trips every time we run the microwave and the kettle.'],
+    ['ai','Alex','Got it. Is anything sparking or smelling hot right now?'],
+    ['cu','Munir',"No, nothing like that."],
+    ['tool','','check_availability · electrical · 10601 · afternoon'],
+    ['ai','Alex','I have Dave tomorrow, Wednesday the 2nd, between 2 and 4, or Thursday the 3rd between 4 and 6. Which suits you?'],
+    ['cu','Munir','Wednesday works.'],
+    ['tool','','book_appointment · Dave R. · Wed 2–4 PM'],
+    ['ai','Alex',"You're all set. Dave will arrive Wednesday the 2nd between 2 and 4. I've emailed you the details."]
+  ];
+  const box = document.getElementById('lines');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  function add(item){
+    const [who, name, text] = item;
+    const el = document.createElement('div');
+    if (who === 'tool'){ el.className = 'tool'; el.textContent = '⚙ ' + text; }
+    else {
+      el.className = 'msg ' + who;
+      const s = document.createElement('small'); s.textContent = name;
+      el.appendChild(s); el.appendChild(document.createTextNode(text));
+    }
+    box.appendChild(el);
+  }
+  function play(){
+    clearTimeout(timer); box.innerHTML = '';
+    // Resting state shows the whole conversation; animated playback only when motion is allowed.
+    if (reduce){ script.forEach(add); return; }
+    let i = 0;
+    (function next(){
+      if (i >= script.length) return;
+      add(script[i]);
+      const len = script[i][2].length; i++;
+      timer = setTimeout(next, Math.min(2200, 500 + len * 22));
+    })();
+  }
+  script.forEach(add); // full transcript visible at rest
+  let played = false;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting && !played){ played = true; play(); } });
+  }, {threshold:.4}) : null;
+  if (io) io.observe(box);
+  document.getElementById('replay').addEventListener('click', play);
+})();
+
+/* ---------- Demo form ---------- */
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const form = document.getElementById('demo-form');
+  const status = document.getElementById('f-status');
+  const btn = document.getElementById('f-submit');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = 'status'; status.textContent = '';
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.consent = form.consent.checked;
+    const missing = [];
+    if (!data.name.trim()) missing.push('your name');
+    if (!data.business.trim()) missing.push('business name');
+    if (data.phone.replace(/\D/g,'').length < 10) missing.push('a 10-digit phone number');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) missing.push('a valid email');
+    if (!data.consent) missing.push('the consent checkbox');
+    if (missing.length){ status.className = 'status err'; status.textContent = 'Please add ' + missing.join(', ') + '.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Request failed');
+      form.reset();
+      status.className = 'status ok';
+      status.textContent = "Thanks! We'll be in touch within one business day to book your demo.";
+    } catch (err) {
+      status.className = 'status err';
+      status.textContent = "We couldn't send that just now. Please try again in a minute.";
+    } finally {
+      btn.disabled = false; btn.textContent = 'Request my demo';
+    }
+  });
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+/* ---------- 3D hero: the AI core dispatching calls out to homes ---------- */
+import * as THREE from 'three';
+
+const canvas = document.getElementById('scene');
+const hero = canvas.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+camera.position.set(0, 0.6, 11);
+
+const AMBER = new THREE.Color('#FFB547'), TEAL = new THREE.Color('#40CFC4'), LINE = new THREE.Color('#2F4C73');
+const world = new THREE.Group();
+scene.add(world);
+
+// Core: a faceted shell around a glowing heart
+const core = new THREE.Group();
+core.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1),
+  new THREE.MeshBasicMaterial({color:TEAL, wireframe:true, transparent:true, opacity:.55})));
+core.add(new THREE.Mesh(new THREE.SphereGeometry(.62, 32, 32),
+  new THREE.MeshBasicMaterial({color:AMBER})));
+const halo = new THREE.Mesh(new THREE.SphereGeometry(.95, 32, 32),
+  new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:.12}));
+core.add(halo);
+world.add(core);
+
+// Orbit rings
+for (const [r, tilt, op] of [[2.1, .35, .35],[3.0, -.5, .22],[3.9, .15, .14]]){
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .008, 8, 160),
+    new THREE.MeshBasicMaterial({color:TEAL, transparent:true, opacity:op}));
+  ring.rotation.x = Math.PI/2 + tilt; ring.rotation.y = tilt * .6;
+  world.add(ring);
+}
+
+// Homes: points on a wide shell, each linked to the core
+const N = 46, homes = [], linePos = [];
+const homeGeo = new THREE.BoxGeometry(.14, .14, .14);
+const rand = (a,b) => a + Math.random()*(b-a);
+for (let i = 0; i < N; i++){
+  const phi = Math.acos(rand(-.75,.75)), th = rand(0, Math.PI*2), r = rand(3.2, 5.6);
+  const p = new THREE.Vector3(r*Math.sin(phi)*Math.cos(th), r*Math.cos(phi)*.7, r*Math.sin(phi)*Math.sin(th));
+  const m = new THREE.Mesh(homeGeo, new THREE.MeshBasicMaterial({color: i % 3 ? LINE.clone().lerp(TEAL,.5) : TEAL}));
+  m.position.copy(p); m.rotation.set(rand(0,3), rand(0,3), 0);
+  world.add(m); homes.push(m);
+  linePos.push(0,0,0, p.x,p.y,p.z);
+}
+const lg = new THREE.BufferGeometry();
+lg.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
+world.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({color:LINE, transparent:true, opacity:.35})));
+
+// Dust
+const dust = new THREE.BufferGeometry(), dp = [];
+for (let i = 0; i < 500; i++) dp.push(rand(-14,14), rand(-8,8), rand(-10,4));
+dust.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
+scene.add(new THREE.Points(dust, new THREE.PointsMaterial({color:'#6D86A8', size:.03, transparent:true, opacity:.6})));
+
+// Pulses: calls travelling from the core to a home; the home lights up amber when "booked"
+const pulseGeo = new THREE.SphereGeometry(.07, 12, 12);
+const pulses = [];
+function launch(){
+  const target = homes[Math.floor(Math.random()*homes.length)];
+  const m = new THREE.Mesh(pulseGeo, new THREE.MeshBasicMaterial({color:AMBER}));
+  world.add(m);
+  pulses.push({m, target, t:0, speed:rand(.35,.6)});
+}
+
+function layout(){
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  // Push the network right on wide screens so it sits beside the headline
+  const wide = w > 900;
+  world.position.set(wide ? 3.1 : 0, wide ? 0 : -1.2, wide ? 0 : -3);
+}
+addEventListener('resize', layout); layout();
+
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
+
+const clock = new THREE.Clock();
+let spawn = 0, visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+
+function frame(){
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  world.rotation.y += dt * .08;
+  world.rotation.x += ((my * .25) - world.rotation.x) * .04;
+  camera.position.x += ((mx * 1.2) - camera.position.x) * .04;
+  camera.lookAt(world.position.x * .6, 0, 0);
+  core.children[0].rotation.y -= dt * .3; core.children[0].rotation.x += dt * .12;
+  halo.scale.setScalar(1 + Math.sin(t*2.2) * .08);
+
+  spawn += dt;
+  if (spawn > .45){ spawn = 0; launch(); }
+  for (let i = pulses.length - 1; i >= 0; i--){
+    const p = pulses[i]; p.t += dt * p.speed;
+    p.m.position.copy(p.target.position).multiplyScalar(Math.min(p.t,1));
+    if (p.t >= 1){
+      p.target.material.color.copy(AMBER); p.target.userData.glow = 1;
+      world.remove(p.m); p.m.material.dispose(); pulses.splice(i,1);
+    }
+  }
+  for (const h of homes){
+    if (h.userData.glow > 0){
+      h.userData.glow -= dt * .5;
+      h.material.color.copy(TEAL).lerp(AMBER, Math.max(h.userData.glow, 0));
+      h.scale.setScalar(1 + Math.max(h.userData.glow,0) * .8);
+    }
+    h.rotation.y += dt * .4;
+  }
+  renderer.render(scene, camera);
+}
+
+if (reduce){
+  for (let i = 0; i < 8; i++){ const h = homes[i*5]; h.material.color.copy(AMBER); }
+  renderer.render(scene, camera);
+  addEventListener('resize', () => renderer.render(scene, camera));
+} else {
+  renderer.setAnimationLoop(() => { if (visible) frame(); });
+}
+</script>
+</body>
+</html>
