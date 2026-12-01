@@ -183,6 +183,55 @@ textarea{resize:vertical;min-height:84px}
 footer{background:var(--char);border-top:1px solid #3A3F45;padding-block:28px;color:#9AA0A6;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
+
+/* Trades ticker */
+.ticker{background:var(--char);color:var(--white);overflow:hidden;border-block:1px solid #000}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font:800 22px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;padding:16px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.ticker span::after{content:"";width:10px;height:10px;background:var(--hivis)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Scroll story */
+.story{position:relative;height:720vh;padding:0;background:var(--concrete)}
+.story-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sky,#1F2630)}
+#story-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story-ui{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,420px) 1fr;align-items:center;pointer-events:none}
+.story-card{pointer-events:auto;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 24px 50px -28px rgba(0,0,0,.5);overflow:hidden}
+.story-top{padding:20px 22px 16px;border-bottom:1px dashed var(--rule)}
+.story-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
+.story-who{display:inline-flex;align-items:center;gap:6px;background:var(--char);color:var(--hivis);padding:4px 8px;border-radius:4px}
+.story-time{font:800 44px/1 var(--f-display);margin-top:12px;font-variant-numeric:tabular-nums}
+.story-title{font-size:28px;line-height:1;margin-top:6px}
+.story-desc{color:var(--char-2);font-size:15.5px;margin-top:10px;min-height:4.8em}
+.feed{list-style:none;margin:0;padding:14px 22px 18px;display:grid;gap:8px;max-height:236px;overflow:hidden;font-size:14.5px;background:var(--paper)}
+.feed li{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:baseline}
+.feed li.off{display:none}
+.feed li.new{animation:rowin .35s ease}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.feed time{font:500 12px var(--f-mono);color:var(--steel-2)}
+.feed b{font-weight:700}
+.feed .hl{background:var(--hivis);padding:0 5px;border-radius:3px;font-weight:700}
+.steps{position:absolute;z-index:3;left:0;right:0;bottom:0;padding-bottom:max(14px, env(safe-area-inset-bottom, 0px))}
+.steps ol{list-style:none;margin:0 auto;display:flex;gap:6px;max-width:var(--max);padding:0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));overflow-x:auto;scrollbar-width:none}
+.steps button{all:unset;cursor:pointer;flex:1 0 auto;min-width:84px;font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--steel-2);padding:10px 4px 0;border-top:4px solid rgba(138,144,150,.45);text-align:left;white-space:nowrap}
+.steps button.done{color:var(--steel);border-top-color:var(--char)}
+.steps button.on{color:var(--char);border-top-color:var(--hivis)}
+.story-pin.night .steps button{color:#7F8893}
+.story-pin.night .steps button.done{color:#B9C0C7;border-top-color:#B9C0C7}
+.story-pin.night .steps button.on{color:var(--white);border-top-color:var(--hivis)}
+.steps button:focus-visible{outline:2px solid var(--hivis);outline-offset:2px}
+.story-intro{position:absolute;z-index:3;top:24px;left:0;right:0;pointer-events:none}
+.story-pin.night .story-intro .label{color:#C9CDD1}
+@media (max-width:900px){
+  .story{height:760vh}
+  .story-ui{grid-template-columns:1fr;align-items:end;padding-bottom:60px}
+  .story-time{font-size:30px}.story-title{font-size:22px}
+  .story-desc{min-height:0;font-size:14.5px}
+  .feed{max-height:112px}
+  .story-top{padding:14px 16px 12px}.feed{padding:10px 16px 12px}
+}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.feed li.new{animation:none}}
+
 @media (prefers-reduced-motion:reduce){.rec i{animation:none}.btn{transition:none}}
 </style>
 </head>
@@ -193,6 +242,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <a class="brand" href="#top" aria-label="Digital Oasis home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFCC00" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span>Digital Oasis <small>Front Office</small></a>
     <nav class="nav-links" aria-label="Main">
       <a href="#team">Receptionist &amp; Dispatcher</a>
+      <a href="#story">Follow a job</a>
       <a href="#call">Hear a call</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
@@ -224,6 +274,46 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><time>9:05:12</time><span><span class="done">Booked</span> Wed 2 – 4 PM, email sent</span></li>
         </ol>
       </aside>
+    </div>
+  </section>
+
+
+  <div class="ticker" aria-label="Trades we serve"><div class="ticker-track">
+    <span>Electrical</span><span>Plumbing</span><span>Home renovation</span><span>HVAC</span><span>Water heaters</span><span>Panel upgrades</span><span>Drain cleaning</span><span>EV chargers</span>
+    <span aria-hidden="true">Electrical</span><span aria-hidden="true">Plumbing</span><span aria-hidden="true">Home renovation</span><span aria-hidden="true">HVAC</span><span aria-hidden="true">Water heaters</span><span aria-hidden="true">Panel upgrades</span><span aria-hidden="true">Drain cleaning</span><span aria-hidden="true">EV chargers</span>
+  </div></div>
+
+  <section id="story" class="story" aria-label="Follow one job from first call to arrival">
+    <div class="story-pin night" id="story-pin">
+      <canvas id="story-scene" aria-hidden="true"></canvas>
+      <div class="story-intro"><div class="wrap"><div class="label">Scroll to follow one job</div></div></div>
+      <div class="wrap story-ui">
+        <div class="story-card">
+          <div class="story-top">
+            <div class="story-meta"><span id="st-count">Step 1 of 7</span><span class="story-who" id="st-who">Ava · Receptionist</span></div>
+            <div class="story-time" id="st-time">9:47 PM</div>
+            <h3 class="story-title" id="st-title">A call comes in after hours</h3>
+            <p class="story-desc" id="st-desc">Your office closed at 5. Ava answers on the first ring instead of sending the customer to voicemail.</p>
+          </div>
+          <ol class="feed" id="feed" aria-live="polite">
+            <li data-s="0"><time>9:47 PM</time><span>Incoming call, <b>(914) 555-0182</b></span></li>
+            <li data-s="0"><time>9:47 PM</time><span>Ava answers on ring 1</span></li>
+            <li data-s="1" class="off"><time>9:48 PM</time><span>Water heater leaking in the basement</span></li>
+            <li data-s="1" class="off"><time>9:48 PM</time><span>Not an emergency: water off, nobody hurt</span></li>
+            <li data-s="2" class="off"><time>9:49 PM</time><span>Plumbing · ZIP 10605 · Zone 3</span></li>
+            <li data-s="2" class="off"><time>9:50 PM</time><span>Matched <b>Maria L.</b>, free 8 – 10 AM</span></li>
+            <li data-s="3" class="off"><time>9:51 PM</time><span><span class="hl">Booked</span> tomorrow 8 – 10 AM</span></li>
+            <li data-s="3" class="off"><time>9:51 PM</time><span>Confirmation email sent, CRM updated</span></li>
+            <li data-s="4" class="off"><time>7:30 AM</time><span>Web form: <b>outlets dead in garage</b></span></li>
+            <li data-s="4" class="off"><time>7:30 AM</time><span>Alex calls back in 41 seconds</span></li>
+            <li data-s="4" class="off"><time>7:33 AM</time><span><span class="hl">Booked</span> Dave R. today 1 – 3 PM</span></li>
+            <li data-s="5" class="off"><time>8:05 AM</time><span>Maria is on the way, customer notified</span></li>
+            <li data-s="6" class="off"><time>8:52 AM</time><span>Arrived · stage moved to <b>On site</b></span></li>
+          </ol>
+        </div>
+        <div></div>
+      </div>
+      <nav class="steps" aria-label="Story steps"><ol id="steps"></ol></nav>
     </div>
   </section>
 
@@ -472,223 +562,387 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
 <script type="module">
-/* ---------- 3D hero: a small town seen from above. Jobs get booked, a van drives from the shop, a pin drops on the house. ---------- */
+/* ---------- 3D town shared by the hero and the scroll story ---------- */
 import * as THREE from 'three';
 
-const stage = document.querySelector('.stage');
-const canvas = document.getElementById('scene');
-const hero = document.querySelector('.hero');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
-catch (e) { stage.remove(); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-const scene = new THREE.Scene();
-const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
-camera.position.set(30, 28, 30);
-camera.lookAt(0, 0, 0);
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0xcfcabd, 1.15));
-const sun = new THREE.DirectionalLight(0xffffff, 1.5);
-sun.position.set(-14, 26, 10);
-sun.castShadow = true;
-sun.shadow.mapSize.set(1536, 1536);
-Object.assign(sun.shadow.camera, {left:-20, right:20, top:20, bottom:-20, near:1, far:80});
-sun.shadow.bias = -0.0015;
-scene.add(sun);
-
-const town = new THREE.Group();
-scene.add(town);
-const mat = c => new THREE.MeshLambertMaterial({color:c});
 const HIVIS = 0xFFCC00, CHAR = 0x1E2124;
+const OFF = new THREE.Vector3(30, 28, 30);
 
-// Ground and streets: 4x4 blocks on a 6-unit grid
-const SIZE = 30, STEP = 6, ROAD = 1.3;
-const ground = new THREE.Mesh(new THREE.BoxGeometry(SIZE, .4, SIZE), mat(0xDCD8CE));
-ground.position.y = -.2; ground.receiveShadow = true; town.add(ground);
-const roadMat = mat(0x4A4F55), lineMat = mat(0xF2F0EA);
-const roads = [-12, -6, 0, 6, 12];
-for (const r of roads){
-  for (const vertical of [false, true]){
-    const g = new THREE.Mesh(new THREE.BoxGeometry(vertical ? ROAD : SIZE, .05, vertical ? SIZE : ROAD), roadMat);
-    g.position.set(vertical ? r : 0, .02, vertical ? 0 : r); g.receiveShadow = true; town.add(g);
-    for (let d = -SIZE/2 + 1; d < SIZE/2; d += 2){
-      const dash = new THREE.Mesh(new THREE.BoxGeometry(vertical ? .08 : .7, .06, vertical ? .7 : .08), lineMat);
-      dash.position.set(vertical ? r : d, .03, vertical ? d : r); town.add(dash);
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function buildTown(canvas, seed){
+  const rand = mulberry32(seed);
+  const rnd = (a,b) => a + rand()*(b-a);
+  const pick = a => a[Math.floor(rand()*a.length)];
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+  camera.position.copy(OFF); camera.lookAt(0,0,0);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xcfcabd, 1.15);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+  sun.position.set(-14, 26, 10);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1536, 1536);
+  Object.assign(sun.shadow.camera, {left:-20, right:20, top:20, bottom:-20, near:1, far:80});
+  sun.shadow.bias = -0.0015;
+  scene.add(sun);
+
+  const town = new THREE.Group();
+  scene.add(town);
+  const mat = c => new THREE.MeshLambertMaterial({color:c});
+
+  const SIZE = 30, ROAD = 1.3;
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(SIZE, .4, SIZE), mat(0xDCD8CE));
+  ground.position.y = -.2; ground.receiveShadow = true; town.add(ground);
+  const roadMat = mat(0x4A4F55), lineMat = mat(0xF2F0EA);
+  const roads = [-12, -6, 0, 6, 12];
+  for (const r of roads){
+    for (const vertical of [false, true]){
+      const g = new THREE.Mesh(new THREE.BoxGeometry(vertical ? ROAD : SIZE, .05, vertical ? SIZE : ROAD), roadMat);
+      g.position.set(vertical ? r : 0, .02, vertical ? 0 : r); g.receiveShadow = true; town.add(g);
+      for (let d = -SIZE/2 + 1; d < SIZE/2; d += 2){
+        const dash = new THREE.Mesh(new THREE.BoxGeometry(vertical ? .08 : .7, .06, vertical ? .7 : .08), lineMat);
+        dash.position.set(vertical ? r : d, .03, vertical ? d : r); town.add(dash);
+      }
     }
   }
-}
 
-// Houses on each block (4 lots per block), with the shop in the middle block
-const WALLS = [0xFFFFFF, 0xF1EEE7, 0xDCE3DA, 0xD9CBB8, 0xC8D1D8, 0xE9E1D3];
-const ROOFS = [0x3A3F45, 0x5B4A3F, 0x6E757C, 0x7A4B3A];
-const houses = [];
-const rnd = (a,b) => a + Math.random()*(b-a);
-const pick = a => a[Math.floor(Math.random()*a.length)];
-function house(x, z){
-  const g = new THREE.Group();
-  const w = rnd(1.4, 1.9), d = rnd(1.3, 1.7), h = rnd(.9, 1.3);
-  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(pick(WALLS)));
-  body.position.y = h/2; body.castShadow = body.receiveShadow = true; g.add(body);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.78, rnd(.6,.9), 4), mat(pick(ROOFS)));
-  roof.rotation.y = Math.PI/4; roof.scale.set(w/Math.max(w,d), 1, d/Math.max(w,d));
-  roof.position.y = h + roof.geometry.parameters.height/2; roof.castShadow = true; g.add(roof);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(.28, .5, .04), mat(0x2B2F33));
-  door.position.set(0, .25, d/2 + .01); g.add(door);
-  g.position.set(x, 0, z); g.rotation.y = Math.floor(Math.random()*4) * Math.PI/2;
-  town.add(g);
-  houses.push({g, x, z});
-}
-function tree(x, z){
-  const t = new THREE.Mesh(new THREE.ConeGeometry(.35, 1.1, 7), mat(0x7E9A6E));
-  t.position.set(x, .7, z); t.castShadow = true; town.add(t);
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .3), mat(0x6B5845));
-  trunk.position.set(x, .15, z); town.add(trunk);
-}
-for (let bx = -9; bx <= 9; bx += STEP){
-  for (let bz = -9; bz <= 9; bz += STEP){
-    if (bx === -3 && bz === -3) continue; // shop block
-    for (const [ox, oz] of [[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]]){
-      if (Math.random() < .14) tree(bx + ox, bz + oz); else house(bx + ox, bz + oz);
+  const WALLS = [0xFFFFFF, 0xF1EEE7, 0xDCE3DA, 0xD9CBB8, 0xC8D1D8, 0xE9E1D3];
+  const ROOFS = [0x3A3F45, 0x5B4A3F, 0x6E757C, 0x7A4B3A];
+  const houses = [];
+  function house(x, z){
+    const g = new THREE.Group();
+    const w = rnd(1.4, 1.9), d = rnd(1.3, 1.7), h = rnd(.9, 1.3);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(pick(WALLS)));
+    body.position.y = h/2; body.castShadow = body.receiveShadow = true; g.add(body);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.78, rnd(.6,.9), 4), mat(pick(ROOFS)));
+    roof.rotation.y = Math.PI/4; roof.scale.set(w/Math.max(w,d), 1, d/Math.max(w,d));
+    roof.position.y = h + roof.geometry.parameters.height/2; roof.castShadow = true; g.add(roof);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(.28, .5, .04), mat(0x2B2F33));
+    door.position.set(0, .25, d/2 + .01); g.add(door);
+    // windows on all four sides share one material so the house can "light up" at night
+    const win = new THREE.MeshBasicMaterial({color:0x8E9AA6});
+    for (const [px, pz, ry] of [[-w/4, d/2+.01, 0],[w/4, d/2+.01, 0],[-w/4, -d/2-.01, 0],[w/4, -d/2-.01, 0],[w/2+.01, 0, Math.PI/2],[-w/2-.01, 0, Math.PI/2]]){
+      const wm = new THREE.Mesh(new THREE.BoxGeometry(.26, .24, .02), win);
+      wm.position.set(px, h*.62, pz); wm.rotation.y = ry; g.add(wm);
+    }
+    g.position.set(x, 0, z); g.rotation.y = Math.floor(rand()*4) * Math.PI/2;
+    town.add(g);
+    houses.push({g, x, z, win, lit: rand() < .38});
+  }
+  function tree(x, z){
+    const t = new THREE.Mesh(new THREE.ConeGeometry(.35, 1.1, 7), mat(0x7E9A6E));
+    t.position.set(x, .7, z); t.castShadow = true; town.add(t);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .3), mat(0x6B5845));
+    trunk.position.set(x, .15, z); town.add(trunk);
+  }
+  for (let bx = -9; bx <= 9; bx += 6){
+    for (let bz = -9; bz <= 9; bz += 6){
+      if (bx === -3 && bz === -3) continue; // shop block
+      for (const [ox, oz] of [[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]]){
+        if (rand() < .14) tree(bx + ox, bz + oz); else house(bx + ox, bz + oz);
+      }
     }
   }
-}
-// The shop: flat-roof building, yellow fascia, two parked vans
-const SHOP = {x:-3, z:-3};
-const shop = new THREE.Group();
-const sb = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.5, 2.6), mat(0x2B2F33));
-sb.position.y = .75; sb.castShadow = sb.receiveShadow = true; shop.add(sb);
-const fascia = new THREE.Mesh(new THREE.BoxGeometry(3.7, .3, 2.7), mat(HIVIS));
-fascia.position.y = 1.55; fascia.castShadow = true; shop.add(fascia);
-shop.position.set(SHOP.x, 0, SHOP.z - .3); town.add(shop);
-function van(){
-  const v = new THREE.Group();
-  const b = new THREE.Mesh(new THREE.BoxGeometry(.9, .5, .45), mat(0xFFFFFF)); b.position.y = .35; b.castShadow = true; v.add(b);
-  const s = new THREE.Mesh(new THREE.BoxGeometry(.9, .1, .46), mat(HIVIS)); s.position.y = .3; v.add(s);
-  const c = new THREE.Mesh(new THREE.BoxGeometry(.3, .36, .44), mat(0xFFFFFF)); c.position.set(.58, .28, 0); c.castShadow = true; v.add(c);
-  return v;
-}
-for (const dx of [-.8, .8]){ const p = van(); p.position.set(SHOP.x + dx, 0, SHOP.z + 1.6); p.rotation.y = Math.PI/2; town.add(p); }
+  const SHOP = {x:-3, z:-3};
+  const shop = new THREE.Group();
+  const sb = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.5, 2.6), mat(0x2B2F33));
+  sb.position.y = .75; sb.castShadow = sb.receiveShadow = true; shop.add(sb);
+  const fascia = new THREE.Mesh(new THREE.BoxGeometry(3.7, .3, 2.7), mat(HIVIS));
+  fascia.position.y = 1.55; fascia.castShadow = true; shop.add(fascia);
+  shop.position.set(SHOP.x, 0, SHOP.z - .3); town.add(shop);
 
-// Jobs: route along the streets from the shop to a house, van drives it, pin drops
-const ROAD_Y = .12;
-const nearestRoad = v => roads.reduce((a,b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
-function routeTo(h){
-  const pts = [];
-  const sx = SHOP.x, sz = SHOP.z + 2.2 > -.5 ? 0 : 0; // shop fronts onto the z=0 street
-  const hz = nearestRoad(h.z), hx = nearestRoad(h.x);
-  pts.push(new THREE.Vector3(sx, ROAD_Y, sz));
-  // drive along z=0 to the house's nearest vertical street, then along it to the house's nearest horizontal street, then to the house
-  pts.push(new THREE.Vector3(hx, ROAD_Y, 0));
-  pts.push(new THREE.Vector3(hx, ROAD_Y, hz));
-  pts.push(new THREE.Vector3(h.x, ROAD_Y, hz));
-  // densify for smooth progress
-  const dense = [];
-  for (let i = 0; i < pts.length - 1; i++){
-    const a = pts[i], b = pts[i+1], n = Math.max(1, Math.ceil(a.distanceTo(b) / .25));
-    for (let k = 0; k < n; k++) dense.push(a.clone().lerp(b, k/n));
+  function van(){
+    const v = new THREE.Group();
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.9, .5, .45), mat(0xFFFFFF)); b.position.y = .35; b.castShadow = true; v.add(b);
+    const s = new THREE.Mesh(new THREE.BoxGeometry(.9, .1, .46), mat(HIVIS)); s.position.y = .3; v.add(s);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(.3, .36, .44), mat(0xFFFFFF)); c.position.set(.58, .28, 0); c.castShadow = true; v.add(c);
+    return v;
   }
-  dense.push(pts[pts.length-1].clone());
-  return dense;
-}
-const jobs = [];
-const tileGeo = new THREE.BoxGeometry(.26, .04, .26);
-const lineMatJob = () => new THREE.MeshBasicMaterial({color:HIVIS, transparent:true, opacity:1});
-function pin(){
-  const p = new THREE.Group();
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.38, 20, 16), mat(HIVIS)); head.position.y = .95; head.castShadow = true; p.add(head);
-  const dot = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 10), mat(CHAR)); dot.position.set(0, .95, 0); dot.scale.set(1,1,1); p.add(dot);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(.3, .7, 16), mat(HIVIS)); tip.rotation.x = Math.PI; tip.position.y = .45; tip.castShadow = true; p.add(tip);
-  return p;
-}
-function startJob(){
-  const busy = new Set(jobs.map(j => j.h));
-  const free = houses.filter(h => !busy.has(h));
-  const h = pick(free);
-  const path = routeTo(h);
-  const line = new THREE.Group(); line.userData.mat = lineMatJob();
-  for (const pt of path){ const s = new THREE.Mesh(tileGeo, line.userData.mat); s.position.copy(pt); s.visible = false; line.add(s); }
-  town.add(line);
-  const v = van(); v.scale.setScalar(.9); town.add(v);
-  jobs.push({h, path, line, v, t:0, state:'drive', pin:null, life:0});
-}
-function placeVan(j, idx){
-  const i = Math.min(idx, j.path.length - 1);
-  const p = j.path[i], q = j.path[Math.min(i+1, j.path.length-1)];
-  j.v.position.set(p.x, 0, p.z);
-  if (q.distanceToSquared(p) > 1e-6) j.v.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x);
+  const parked = [];
+  for (const dx of [-.8, .8]){ const p = van(); p.position.set(SHOP.x + dx, 0, SHOP.z + 1.6); p.rotation.y = Math.PI/2; town.add(p); parked.push(p); }
+
+  function pin(){
+    const p = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.38, 20, 16), mat(HIVIS)); head.position.y = .95; head.castShadow = true; p.add(head);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.14, 12, 10), mat(CHAR)); dot.position.y = .95; p.add(dot);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(.3, .7, 16), mat(HIVIS)); tip.rotation.x = Math.PI; tip.position.y = .45; tip.castShadow = true; p.add(tip);
+    return p;
+  }
+  const nearestRoad = v => roads.reduce((a,b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+  function routeTo(h){
+    const hz = nearestRoad(h.z), hx = nearestRoad(h.x), Y = .12;
+    const pts = [new THREE.Vector3(SHOP.x, Y, 0), new THREE.Vector3(hx, Y, 0), new THREE.Vector3(hx, Y, hz), new THREE.Vector3(h.x, Y, hz)];
+    const dense = [];
+    for (let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i+1], n = Math.max(1, Math.ceil(a.distanceTo(b) / .25));
+      for (let k = 0; k < n; k++) dense.push(a.clone().lerp(b, k/n));
+    }
+    dense.push(pts[pts.length-1].clone());
+    return dense;
+  }
+  const tileGeo = new THREE.BoxGeometry(.26, .04, .26);
+  function routeMesh(path){
+    const g = new THREE.Group(); g.userData.mat = new THREE.MeshBasicMaterial({color:HIVIS, transparent:true, opacity:1});
+    for (const pt of path){ const s = new THREE.Mesh(tileGeo, g.userData.mat); s.position.copy(pt); s.visible = false; g.add(s); }
+    town.add(g); return g;
+  }
+  function placeOnPath(obj, path, f){
+    const i = Math.min(Math.floor(f * (path.length - 1)), path.length - 1);
+    const p = path[i], q = path[Math.min(i+1, path.length-1)];
+    obj.position.set(p.x, 0, p.z);
+    if (q.distanceToSquared(p) > 1e-6) obj.rotation.y = Math.atan2(-(q.z - p.z), q.x - p.x);
+    return i;
+  }
+  return {renderer, scene, camera, hemi, sun, town, houses, SHOP, parked, van, pin, routeTo, routeMesh, placeOnPath};
 }
 
-function layout(){
-  const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false);
-  const wide = innerWidth > 900;
-  const viewH = wide ? 44 : 26;          // world units visible vertically
+/* Asymmetric orthographic frustum: put the focus point at fraction cx across the screen */
+function frame(T, el, viewH, cx, yOff){
+  const w = el.clientWidth, h = el.clientHeight;
+  T.renderer.setSize(w, h, false);
   const fw = viewH * (w / h);
-  const cx = wide ? .75 : .5;            // where the town's center sits across the screen
-  camera.left = -fw * cx; camera.right = fw * (1 - cx);
-  camera.top = viewH/2 + (wide ? -1 : 2); camera.bottom = -viewH/2 + (wide ? -1 : 2);
-  camera.updateProjectionMatrix();
+  T.camera.left = -fw * cx; T.camera.right = fw * (1 - cx);
+  T.camera.top = viewH/2 + yOff; T.camera.bottom = -viewH/2 + yOff;
+  T.camera.updateProjectionMatrix();
 }
-addEventListener('resize', layout); layout();
 
-let mx = 0;
-addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; });
-let visible = true;
-new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+/* ================= HERO: jobs booked all over town ================= */
+(function hero(){
+  const stage = document.querySelector('.stage');
+  const hero = document.querySelector('.hero');
+  let T;
+  try { T = buildTown(document.getElementById('scene'), 7); } catch (e) { stage.remove(); return; }
+  const layout = () => { const wide = innerWidth > 900; frame(T, stage, wide ? 44 : 26, wide ? .75 : .5, wide ? -1 : 2); };
+  addEventListener('resize', layout); layout();
 
-const clock = new THREE.Clock();
-let spawn = 1.2;
-function frame(){
-  const dt = Math.min(clock.getDelta(), .05);
-  town.rotation.y += ((-.18 + mx * .25) - town.rotation.y) * .03;
-
-  spawn += dt;
-  if (spawn > 2.4 && jobs.length < 4){ spawn = 0; startJob(); }
-  for (let i = jobs.length - 1; i >= 0; i--){
-    const j = jobs[i];
-    if (j.state === 'drive'){
-      j.t += dt * 22; // path points per second
-      const idx = Math.floor(j.t);
-      for (let k = 0; k <= Math.min(idx, j.path.length - 1); k++) j.line.children[k].visible = true;
-      placeVan(j, idx);
-      if (idx >= j.path.length - 1){
-        j.state = 'booked'; j.pin = pin(); j.pin.position.set(j.h.x, 6, j.h.z); town.add(j.pin);
-      }
-    } else if (j.state === 'booked'){
-      j.life += dt;
-      const y = j.pin.position.y;
-      j.pin.position.y = Math.max(1.4, y - dt * 18);
-      j.pin.rotation.y += dt * 1.6;
-      j.line.userData.mat.opacity = Math.max(0, 1 - Math.max(0, j.life - 1.5) / 1.5);
-      if (j.life > 3){ j.state = 'fade'; }
-    } else {
-      j.life += dt;
-      const s = Math.max(0, 1 - (j.life - 3) / .6);
-      j.pin.scale.setScalar(s); j.v.scale.setScalar(.9 * s);
-      if (s <= 0){
-        town.remove(j.pin, j.line, j.v);
-        j.line.userData.mat.dispose();
-        jobs.splice(i, 1);
+  const jobs = [];
+  function startJob(){
+    const busy = new Set(jobs.map(j => j.h));
+    const free = T.houses.filter(h => !busy.has(h));
+    const h = free[Math.floor(Math.random()*free.length)];
+    const path = T.routeTo(h);
+    const line = T.routeMesh(path);
+    const v = T.van(); v.scale.setScalar(.9); T.town.add(v);
+    jobs.push({h, path, line, v, t:0, state:'drive', pin:null, life:0});
+  }
+  let mx = 0, visible = true, spawn = 1.2;
+  addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+  const clock = new THREE.Clock();
+  function tick(){
+    const dt = Math.min(clock.getDelta(), .05);
+    T.town.rotation.y += ((-.18 + mx * .25) - T.town.rotation.y) * .03;
+    spawn += dt;
+    if (spawn > 2.4 && jobs.length < 4){ spawn = 0; startJob(); }
+    for (let i = jobs.length - 1; i >= 0; i--){
+      const j = jobs[i];
+      if (j.state === 'drive'){
+        j.t += dt * 22;
+        const f = Math.min(j.t / (j.path.length - 1), 1);
+        const idx = T.placeOnPath(j.v, j.path, f);
+        for (let k = 0; k <= idx; k++) j.line.children[k].visible = true;
+        if (f >= 1){ j.state = 'booked'; j.pin = T.pin(); j.pin.position.set(j.h.x, 6, j.h.z); T.town.add(j.pin); }
+      } else if (j.state === 'booked'){
+        j.life += dt;
+        j.pin.position.y = Math.max(1.4, j.pin.position.y - dt * 18);
+        j.pin.rotation.y += dt * 1.6;
+        j.line.userData.mat.opacity = Math.max(0, 1 - Math.max(0, j.life - 1.5) / 1.5);
+        if (j.life > 3) j.state = 'fade';
+      } else {
+        j.life += dt;
+        const s = Math.max(0, 1 - (j.life - 3) / .6);
+        j.pin.scale.setScalar(s); j.v.scale.setScalar(.9 * s);
+        if (s <= 0){ T.town.remove(j.pin, j.line, j.v); j.line.userData.mat.dispose(); jobs.splice(i, 1); }
       }
     }
+    T.renderer.render(T.scene, T.camera);
   }
-  renderer.render(scene, camera);
-}
+  if (reduce){
+    T.town.rotation.y = -.18;
+    for (let k = 0; k < 3; k++){
+      startJob(); const j = jobs[k];
+      j.line.children.forEach(c => c.visible = true);
+      T.placeOnPath(j.v, j.path, 1);
+      j.pin = T.pin(); j.pin.position.set(j.h.x, 1.4, j.h.z); T.town.add(j.pin);
+    }
+    T.renderer.render(T.scene, T.camera);
+    addEventListener('resize', () => T.renderer.render(T.scene, T.camera));
+  } else {
+    T.renderer.setAnimationLoop(() => { if (visible) tick(); });
+  }
+})();
 
-if (reduce){
-  // Still frame: three booked jobs shown with full routes and pins
-  town.rotation.y = -.18;
-  for (let k = 0; k < 3; k++){ startJob(); const j = jobs[k]; j.line.children.forEach(c => c.visible = true); placeVan(j, j.path.length - 1); j.pin = pin(); j.pin.position.set(j.h.x, 1.4, j.h.z); town.add(j.pin); }
-  renderer.render(scene, camera);
-  addEventListener('resize', () => renderer.render(scene, camera));
-} else {
-  renderer.setAnimationLoop(() => { if (visible) frame(); });
-}
+/* ================= STORY: scroll to follow one job ================= */
+(function story(){
+  const section = document.getElementById('story');
+  const pinEl = document.getElementById('story-pin');
+  const canvas = document.getElementById('story-scene');
+  if (!section) return;
+
+  const STEPS = [
+    {time:'9:47 PM', who:'Ava · Receptionist', label:'Call', title:'A call comes in after hours', desc:'Your office closed at 5. Ava answers on the first ring instead of sending the customer to voicemail.'},
+    {time:'9:48 PM', who:'Ava · Receptionist', label:'Qualify', title:'The job is qualified', desc:'Two short questions: what is wrong, and is it an emergency. Water is off and nobody is hurt, so it can wait until morning.'},
+    {time:'9:50 PM', who:'Ava · Receptionist', label:'Match', title:'The right tech is matched', desc:'Plumbing job in Zone 3. Maria covers that area and has 8 to 10 AM free on her Google Calendar.'},
+    {time:'9:51 PM', who:'Ava · Receptionist', label:'Book', title:'Booked while they are on the line', desc:'The visit goes on Maria\'s calendar, the customer gets a confirmation email and your CRM is updated.'},
+    {time:'7:30 AM', who:'Alex · Dispatcher', label:'Web lead', title:'A web form comes in. Alex calls back.', desc:'A neighbor fills in your website form. Alex calls back in 41 seconds and books Dave for this afternoon.'},
+    {time:'8:05 AM', who:'Alex · Dispatcher', label:'On the way', title:'Maria rolls out', desc:'The van leaves the shop with the job details already on Maria\'s phone. The customer gets a heads-up.'},
+    {time:'8:52 AM', who:'Your office', label:'Arrived', title:'On site. Nobody touched a phone.', desc:'Your team walks in to a full calendar and a complete record of every call in the CRM.'},
+  ];
+  const N = STEPS.length;
+  const el = id => document.getElementById(id);
+  const stepsOl = el('steps');
+  STEPS.forEach((s, i) => {
+    const li = document.createElement('li'); li.style.display = 'contents';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label;
+    b.addEventListener('click', () => {
+      const top = section.offsetTop + (section.offsetHeight - innerHeight) * ((i + .5) / N);
+      scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
+    });
+    li.appendChild(b); stepsOl.appendChild(li);
+  });
+  const stepBtns = [...stepsOl.querySelectorAll('button')];
+  const rows = [...el('feed').children];
+
+  let T = null;
+  try { T = buildTown(canvas, 7); } catch (e) { canvas.remove(); }
+
+  // Story actors
+  let A, B, path, route, rvan, pinA, pinB, ringA, ringB;
+  if (T){
+    const near = (x, z) => T.houses.reduce((best, h) => {
+      const d = (h.x-x)**2 + (h.z-z)**2; return (!best || d < best.d) ? {h, d} : best; }, null).h;
+    A = near(10.3, 4.3);   // east side, a drive from the shop
+    B = near(-4.3, 7.7);   // a neighbor across town
+    path = T.routeTo(A);
+    route = T.routeMesh(path);
+    rvan = T.van(); rvan.visible = false; T.town.add(rvan);
+    pinA = T.pin(); pinA.visible = false; T.town.add(pinA);
+    pinB = T.pin(); pinB.visible = false; T.town.add(pinB);
+    const ring = () => { const m = new THREE.Mesh(new THREE.TorusGeometry(.9, .07, 8, 48), new THREE.MeshBasicMaterial({color:HIVIS, transparent:true})); m.rotation.x = Math.PI/2; m.visible = false; T.town.add(m); return m; };
+    ringA = ring(); ringA.position.set(A.x, 2.6, A.z);
+    ringB = ring(); ringB.position.set(B.x, 2.6, B.z);
+  }
+
+  const NIGHT_SKY = new THREE.Color('#1F2630'), DAY_SKY = new THREE.Color('#ECEAE4');
+  const WIN_OFF = new THREE.Color(0x8E9AA6), WIN_ON = new THREE.Color(0xFFD36B);
+  const HEMI_DAY = new THREE.Color(0xffffff), HEMI_NIGHT = new THREE.Color(0x7F8DB0);
+  const focus = new THREE.Vector3(), focusGoal = new THREE.Vector3();
+  let zoom = 1, zoomGoal = 1, inView = false, lastStep = -1, progress = 0;
+  const clamp = (v, a=0, b=1) => Math.min(b, Math.max(a, v));
+  const ease = t => t*t*(3 - 2*t);
+
+  function layout(){
+    if (!T) return;
+    const wide = innerWidth > 900;
+    frame(T, pinEl, wide ? 30 : 24, wide ? .64 : .5, wide ? 0 : -1.5);
+  }
+  addEventListener('resize', () => { layout(); render(); });
+  layout();
+
+  function readScroll(){
+    const r = section.getBoundingClientRect();
+    progress = clamp(-r.top / (r.height - innerHeight));
+  }
+
+  function setStep(i){
+    if (i === lastStep) return;
+    const s = STEPS[i];
+    el('st-count').textContent = `Step ${i + 1} of ${N}`;
+    el('st-who').textContent = s.who;
+    el('st-time').textContent = s.time;
+    el('st-title').textContent = s.title;
+    el('st-desc').textContent = s.desc;
+    rows.forEach(r => {
+      const on = Number(r.dataset.s) <= i;
+      const was = !r.classList.contains('off');
+      r.classList.toggle('off', !on);
+      r.classList.toggle('new', on && !was && i > lastStep);
+    });
+    // keep the newest rows in view
+    const feed = el('feed'); feed.scrollTop = feed.scrollHeight;
+    stepBtns.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    lastStep = i;
+  }
+
+  const clock = new THREE.Clock();
+  function render(){
+    if (!T) return;
+    const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
+    const x = progress * N;                      // 0..N
+    const i = Math.min(N - 1, Math.floor(x));
+    const t = x - i;                             // progress inside the step
+
+    // Night until the web-lead step, then morning comes up during it
+    const night = i < 4 ? 1 : i === 4 ? 1 - ease(clamp(t * 1.6)) : 0;
+    pinEl.style.setProperty('--sky', '#' + NIGHT_SKY.clone().lerp(DAY_SKY, 1 - night).getHexString());
+    pinEl.classList.toggle('night', night > .5);
+    T.hemi.intensity = .45 + .7 * (1 - night);
+    T.hemi.color.copy(HEMI_NIGHT).lerp(HEMI_DAY, 1 - night);
+    T.sun.intensity = .12 + 1.38 * (1 - night);
+    for (const h of T.houses){
+      const glow = (h === A && i <= 3) ? 1 : (h === B && i === 4 && t < .6) ? 1 : h.lit ? night : 0;
+      h.win.color.copy(WIN_OFF).lerp(WIN_ON, glow);
+    }
+
+    // Ringing phone rings over the caller's house
+    const pulse = reduce ? .5 : (time * 1.2) % 1;
+    ringA.visible = i <= 1;
+    ringB.visible = i === 4 && t < .45;
+    for (const r of [ringA, ringB]){ r.scale.setScalar(.6 + pulse * .9); r.material.opacity = 1 - pulse; }
+
+    // Shop van bounces when Maria is matched
+    T.parked[1].position.y = (i === 2 && !reduce) ? Math.abs(Math.sin(time * 6)) * .25 : 0;
+    T.parked[1].visible = i < 5;
+
+    // Pins drop when booked
+    pinA.visible = i >= 3;
+    pinA.position.set(A.x, i === 3 ? 1.4 + 5 * (1 - ease(clamp(t * 3))) : 1.4, A.z);
+    pinB.visible = i === 4 ? t > .55 : i > 4;
+    pinB.position.set(B.x, i === 4 ? 1.4 + 5 * (1 - ease(clamp((t - .55) * 4))) : 1.4, B.z);
+    if (!reduce){ pinA.rotation.y += dt * 1.4; pinB.rotation.y += dt * 1.4; }
+
+    // Van drives the route during "On the way", parked at the house after
+    const drive = i < 5 ? 0 : i === 5 ? ease(clamp(t * 1.15)) : 1;
+    rvan.visible = i >= 5;
+    const idx = T.placeOnPath(rvan, path, drive);
+    route.children.forEach((c, k) => { c.visible = i >= 5 && k <= idx; });
+    route.userData.mat.opacity = i === 6 ? 1 - ease(clamp(t * 1.5)) * .7 : 1;
+
+    // Camera: follow the action
+    const mid = new THREE.Vector3((T.SHOP.x + A.x)/2, 0, (T.SHOP.z + A.z)/2);
+    const at = h => new THREE.Vector3(h.x, 0, h.z);
+    const shots = [[at(A), 2.1], [at(A), 2.3], [mid, 1.25], [at(A), 2.0], [at(B), 1.9], [mid, 1.2], [at(A), 2.3]];
+    focusGoal.copy(shots[i][0]); zoomGoal = shots[i][1];
+    if (i === 5){ const vp = rvan.position.clone(); vp.y = 0; focusGoal.lerp(vp, .55); zoomGoal = 1.5; }
+    const k = reduce ? 1 : 1 - Math.pow(.0025, dt);
+    focus.lerp(focusGoal, k); zoom += (zoomGoal - zoom) * k;
+    T.camera.position.copy(focus).add(OFF); T.camera.lookAt(focus);
+    T.camera.zoom = zoom; T.camera.updateProjectionMatrix();
+
+    setStep(i);
+    T.renderer.render(T.scene, T.camera);
+  }
+
+  readScroll();
+  if (T){
+    // jump straight to the first shot
+    focus.set(A.x, 0, A.z); zoom = 2.1;
+    render();
+  } else setStep(0);
+
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; }, {rootMargin:'100px'}).observe(section);
+  addEventListener('scroll', () => { readScroll(); if (!T) setStep(Math.min(N - 1, Math.floor(progress * N))); }, {passive:true});
+  if (T){
+    T.renderer.setAnimationLoop(() => { if (inView) render(); });
+  }
+})();
 </script>
 </body>
 </html>
