@@ -22,3 +22,7 @@ Payload sent to the webhook:
 
 ## Edit content
 Everything is in `index.html`: copy, FAQ, the example call transcript (`script` array) and colors (CSS variables at the top of the `<style>` block).
+
+## Customer booking link (`/book`)
+
+`/book?id=…` (`book.html`) is the page a customer opens from a "pick your time" link the office sends after a handoff call. It shows open times for the trade(s) on the link (together, same day, or separate days for two trades) and books in one tap. It talks to `/api/booking` (`api/booking.js`), which forwards to `BOOKING_WEBHOOK_URL` (the n8n "booking page" webhook). Links are one-time and expire after 7 days.
