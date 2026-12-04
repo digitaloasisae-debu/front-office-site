@@ -102,7 +102,7 @@ footer{color:var(--steel-2);font-size:13px;text-align:center;padding:0 0 28px}
 (function(){
   const id = new URLSearchParams(location.search).get('id') || '';
   const $ = s => document.querySelector(s);
-  let tz = undefined, picked = null, state = { preferred_day: '', preference: 'any' };
+  let tz = undefined, resched = false, picked = null, state = { preferred_day: '', preference: 'any' };
 
   const show = which => ['#loading','#problem','#picker','#done'].forEach(s => $(s).hidden = s !== which);
   const problem = t => { $('#problem-text').textContent = t; $('#sub').textContent = ''; show('#problem'); };
@@ -177,8 +177,11 @@ footer{color:var(--steel-2);font-size:13px;text-align:center;padding:0 0 28px}
       tz = d.timezone || undefined;
       document.title = `Book with ${d.business_name || 'us'}`;
       $('#biz').textContent = d.business_name || 'Your appointment';
-      $('#title').textContent = d.first_name ? `Hi ${d.first_name}, pick your time` : 'Pick your time';
-      $('#sub').textContent = 'Choose a time that works for you. It books instantly and we\'ll email you the details.';
+      resched = !!d.reschedule;
+      $('#title').textContent = resched ? (d.first_name ? `Hi ${d.first_name}, pick a new time` : 'Pick a new time') : (d.first_name ? `Hi ${d.first_name}, pick your time` : 'Pick your time');
+      $('#sub').textContent = resched
+        ? `Your current visit${d.current_text ? ' (' + d.current_text + ')' : ''} stays booked until you pick a new time. Then we'll free it up and email you the new details.`
+        : 'Choose a time that works for you. It books instantly and we\'ll email you the details.';
       $('#trades').innerHTML = (d.trades || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
       if (d.brand_color && /^#[0-9a-f]{6}$/i.test(d.brand_color)) { document.documentElement.style.setProperty('--accent', d.brand_color); document.documentElement.style.setProperty('--accent-ink', '#fff'); }
       show('#picker');
@@ -191,7 +194,7 @@ footer{color:var(--steel-2);font-size:13px;text-align:center;padding:0 0 28px}
     const btn = $('#book'); btn.disabled = true; btn.textContent = 'Booking…';
     const d = await call({ action:'book', slot_id: picked.slot_id });
     btn.textContent = 'Book this time';
-    if (d.ok && d.booked) { $('#done-text').textContent = d.confirm_text || ''; show('#done'); return; }
+    if (d.ok && d.booked) { if (resched) document.querySelector('#done h2').textContent = 'Your visit has been moved'; $('#done-text').textContent = d.confirm_text || ''; show('#done'); return; }
     if (d.link_closed) return problem(d.error || 'This link was already used.');
     const note = $('#note'); note.hidden = false; note.textContent = (d.error || 'That time was just taken.') + ' Here are the latest open times.';
     const fresh = await call({ action:'slots', preferred_day: state.preferred_day, preference: state.preference });
