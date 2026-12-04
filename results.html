@@ -106,7 +106,7 @@ footer{color:var(--steel-2);font-size:13px;text-align:center;padding:0 0 28px}
     </section>
 
     <div class="two">
-      <section class="panel"><h2>What happened on calls</h2><p class="sub">Every call Alex made in this period.</p><div class="bars" id="call-results"></div></section>
+      <section class="panel"><h2>What happened on calls</h2><p class="sub">Every call Alex made or answered in this period.</p><div class="bars" id="call-results"></div></section>
       <section class="panel"><h2>Bookings by trade</h2><p class="sub">New bookings, by the work booked.</p><div class="bars" id="by-trade"></div></section>
     </div>
 
@@ -138,7 +138,7 @@ footer{color:var(--steel-2);font-size:13px;text-align:center;padding:0 0 28px}
     const tile = (k, v, s, hero) => `<div class="tile${hero ? ' hero' : ''}"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
     $('#tiles').innerHTML =
       tile('New bookings', t.bookings, `${t.bookings - t.online_bookings} by Alex · ${t.online_bookings} online`, true) +
-      tile('Calls made', t.calls, `${t.connected} answered`) +
+      tile('Calls', t.calls, `${t.connected} answered${t.inbound_calls ? ' · ' + t.inbound_calls + ' inbound' : ''}`) +
       tile('Booking rate', t.booking_rate == null ? '–' : t.booking_rate + '%', 'of answered calls') +
       tile('Handed to team', t.handoffs, `${plural(t.links_sent, 'booking link')} sent`) +
       tile('Changed online', t.cancelled + t.rescheduled, `${t.cancelled} cancelled · ${t.rescheduled} moved`) +
